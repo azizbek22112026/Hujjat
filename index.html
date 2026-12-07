@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hujjat shablonlari</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%233b5bdb%22/%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M38 14H24a4 4 0 0 0-4 4v28a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V20z%22/%3E%3Cpath d=%22M38 14v6h6M27 31h10M27 39h10%22/%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%233b5bdb%22/%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M38 14H24a4 4 0 0 0-4 4v28a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V20z%22/%3E%3Cpath d=%22M38 14v6h6M27 31h10M27 39h10%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#3b5bdb">
+
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--bd:#d9d9d2;--ac:#1f6f5c;--acf:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ececE6;--mut:#a0a09a;--card:#21211f;--bd:#3a3a36;--ac:#4fb59c;--acf:#0f1f1b}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ececE6;--mut:#a0a09a;--card:#21211f;--bd:#3a3a36;--ac:#4fb59c;--acf:#0f1f1b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+button,input,textarea{font:inherit;color:inherit}
+.tab,.item,.copy{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:8px 12px;cursor:pointer}
+.tab.on{background:var(--ac);color:var(--acf);border-color:var(--ac)}
+input,textarea{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:10px}
+#list{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.item{text-align:left}.item.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.empty{color:var(--mut)}
+#form{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:12px 0}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:2px}
+#out{min-height:300px;resize:vertical;white-space:pre-wrap}
+.copy{background:var(--ac);color:var(--acf);border-color:var(--ac);margin-top:8px}
+main{max-width:860px}[hidden]{display:none!important}
+:root{--desk:#dcdcd8;--ac:#2f3b4a}
+@media (prefers-color-scheme:dark){:root:not([data-theme='light']){--desk:#0e0e0d}}
+:root[data-theme='dark']{--desk:#0e0e0d}
+h1{font-size:18px;font-weight:600}
+.tab,.item,.copy,input{border-radius:2px}
+.tab.on,.copy{background:var(--ac);color:var(--acf)}
+.copy.alt{background:var(--card);color:var(--fg);border-color:var(--bd)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wrap{overflow-x:auto;background:var(--desk);padding:16px;border:1px solid var(--bd);margin-top:12px}
+.paper{background:#fff;color:#000;font-family:'Times New Roman',Times,serif;line-height:1.5;margin:0 auto;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.paper .title{text-align:center;font-weight:700;margin-top:.7em}
+.paper .c{text-align:center}
+.paper .orgc,.paper .subj{text-align:center;font-weight:700}
+.paper .subj{margin:.6em 0}
+.paper .addr{margin-left:50%}
+.paper .addr+div:not(.addr){margin-top:1.2em}
+.paper .body{text-align:justify;text-indent:2.53em}
+.paper div:not(.sign)+.sign{margin-top:1.5em}
+.up{margin:10px 0}#upst{font-size:13px;color:var(--mut);margin-top:6px}
+.cv{margin:12px 0;padding:12px;border:1px solid var(--bd);background:var(--card)}
+.cv select{border:1px solid var(--bd);background:var(--card);border-radius:2px;padding:8px;margin-left:6px}
+#cvnote,#cvst{font-size:13px;color:var(--mut);margin-top:6px}
+#cvpv{white-space:pre-wrap;max-height:160px;overflow:auto;border:1px solid var(--bd);padding:8px;font:13px/1.4 system-ui,sans-serif;margin:8px 0}
+
+/* ===== yengil zamonaviy dizayn ===== */
+:root{--bg:#f6f7fb;--fg:#1c2333;--mut:#6a7388;--card:#fff;--bd:#e4e7ef;--ac:#3b5bdb;--acf:#fff;--acs:#eef2ff;--desk:#e9ecf4;--r:14px;--sh:0 1px 2px rgba(28,35,51,.05),0 6px 24px rgba(28,35,51,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme='light']){--bg:#12141b;--fg:#e8eaf2;--mut:#98a0b6;--card:#1a1d27;--bd:#2a2f3d;--ac:#7b93ff;--acf:#0d1230;--acs:#222a4a;--desk:#0d0f15}}
+:root[data-theme='dark']{--bg:#12141b;--fg:#e8eaf2;--mut:#98a0b6;--card:#1a1d27;--bd:#2a2f3d;--ac:#7b93ff;--acf:#0d1230;--acs:#222a4a;--desk:#0d0f15}
+body{background:var(--bg);font:15.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:880px;padding:32px 20px 64px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 18px}
+.tabs{gap:8px;margin-bottom:16px}
+.tab,.item,.copy,input,.cv select{border-radius:999px}
+.tab{padding:8px 16px;font-size:14px;color:var(--mut);background:var(--card);transition:.15s}
+.tab:hover{border-color:var(--ac);color:var(--ac)}
+.tab.on{background:var(--ac);color:var(--acf);border-color:var(--ac);box-shadow:0 2px 10px rgba(59,91,219,.28)}
+input,textarea{background:var(--card);border:1px solid var(--bd);padding:13px 18px;box-shadow:var(--sh);outline:none;transition:.15s}
+input[type=search]{font-size:16px}
+input:focus,textarea:focus,.cv select:focus{border-color:var(--ac);box-shadow:0 0 0 4px var(--acs)}
+textarea{border-radius:var(--r)}
+#list{gap:8px;margin:14px 0}
+.item{border-radius:12px;padding:12px 16px;box-shadow:var(--sh);transition:.15s}
+.item:hover{border-color:var(--ac);transform:translateY(-1px)}
+.item.on{border-color:var(--ac);background:var(--acs);box-shadow:none}
+#form{gap:12px;margin:16px 0;padding:18px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh)}
+#form:empty{display:none}
+label{font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--mut);margin-bottom:5px}
+#form input{border-radius:10px;box-shadow:none;padding:10px 12px}
+.wrap{background:var(--desk);border:1px solid var(--bd);border-radius:var(--r);padding:28px 16px;margin-top:16px}
+.paper{box-shadow:0 2px 6px rgba(20,28,50,.12),0 18px 44px rgba(20,28,50,.14);border-radius:2px}
+.bar{gap:10px;margin-top:14px}
+.copy{background:var(--ac);color:var(--acf);border:1px solid var(--ac);padding:11px 20px;font-weight:600;font-size:14.5px;cursor:pointer;transition:.15s}
+.copy:hover{filter:brightness(1.06);box-shadow:0 4px 14px rgba(59,91,219,.3)}
+.copy.alt{background:var(--card);color:var(--fg);border-color:var(--bd);box-shadow:none}
+.copy.alt:hover{border-color:var(--ac);color:var(--ac)}
+.cv{margin:18px 0;padding:20px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh)}
+#cvlb{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;padding:26px 16px;background:var(--acs);color:var(--ac);border:2px dashed var(--ac);border-radius:var(--r);font-size:15px;font-weight:600;letter-spacing:0;text-align:center;box-shadow:none}
+#cvlb:before{content:"⬆";font-size:20px}
+#cvlb:hover{filter:none;box-shadow:none;background:var(--card)}
+.cv select{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:9px 14px;margin:0 8px 8px 0;font-size:14px;max-width:100%;outline:none}
+#cvnote,#cvst{font-size:13.5px}
+#cvst{color:var(--fg);font-weight:500}
+#cvpv{border-radius:12px;background:var(--bg);border:1px solid var(--bd);padding:12px 14px;max-height:220px}
+.up{margin:14px 0}
+@media (max-width:640px){main{padding:20px 12px 48px}h1{font-size:22px}.tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-12px;padding-right:12px;padding-bottom:4px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;flex:none}.wrap{padding:14px 6px;margin-left:-6px;margin-right:-6px;border-radius:12px}#form{grid-template-columns:1fr;padding:14px}.bar .copy,.cv select{width:100%}.bar{flex-direction:column}#cvdl{width:100%}.cv{padding:14px}#cvlb{padding:22px 10px}}
+/* ikonkalar */
+.item::before{content:'';display:inline-block;width:19px;height:19px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z%22/%3E%3Cpath d=%22M14 3v5h5M9 13h6M9 17h6%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z%22/%3E%3Cpath d=%22M14 3v5h5M9 13h6M9 17h6%22/%3E%3C/svg%3E") center/contain no-repeat}
+#dl::before,#cvdl::before{content:'';display:inline-block;width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 4v11M7 11l5 5 5-5M5 20h14%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 4v11M7 11l5 5 5-5M5 20h14%22/%3E%3C/svg%3E") center/contain no-repeat}
+#cp::before{content:'';display:inline-block;width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%229%22 y=%229%22 width=%2211%22 height=%2211%22 rx=%222%22/%3E%3Cpath d=%22M5 15V6a2 2 0 0 1 2-2h9%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%229%22 y=%229%22 width=%2211%22 height=%2211%22 rx=%222%22/%3E%3Cpath d=%22M5 15V6a2 2 0 0 1 2-2h9%22/%3E%3C/svg%3E") center/contain no-repeat}
+#del::before{content:'';display:inline-block;width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14%22/%3E%3C/svg%3E") center/contain no-repeat}
+.item,#dl,#cvdl,#cp,#del{display:inline-flex;align-items:center;gap:10px}.item{display:flex}.item::before{color:var(--ac)}
+#cvlb:before{content:'';width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 16V5M7 9l5-5 5 5M5 20h14%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 16V5M7 9l5-5 5 5M5 20h14%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:0}
+h1{display:flex;align-items:center;gap:12px}h1::before{content:'';width:40px;height:40px;flex:none;border-radius:12px;background:var(--ac);box-shadow:0 4px 14px rgba(59,91,219,.35);-webkit-mask:none}
+h1::after{content:'';position:absolute}
+h1::before{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z%22/%3E%3Cpath d=%22M14 3v5h5M9 13h6M9 17h6%22/%3E%3C/svg%3E") center/24px 24px no-repeat,var(--ac)}h1::after{display:none}
+#q{padding-left:48px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%236a7388%22 stroke-width=%222.2%22 stroke-linecap=%22round%22%3E%3Ccircle cx=%2211%22 cy=%2211%22 r=%227%22/%3E%3Cpath d=%22M20 20l-4-4%22/%3E%3C/svg%3E") 18px center/18px 18px no-repeat}
+
+#cvai{margin-top:18px;padding-top:16px;border-top:1px solid var(--bd)}
+.aih{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.aih b{font-size:15px}.aih span{font-size:13px;color:var(--mut)}
+#cvair{margin-top:12px;display:grid;gap:10px}
+.ainote{font-size:13.5px;color:var(--mut);padding:10px 14px;background:var(--bg);border-radius:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ainote.ok{background:#e7f7ee;color:#14663a}
+.aiv{display:inline-block;justify-self:start;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px}.aiv.ok{background:#e7f7ee;color:#14663a}.aiv.minor{background:#fff4dd;color:#8a5a00}.aiv.serious{background:#fde8e8;color:#a31d1d}
+.ains{margin:0;font-size:14.5px}
+.aiis{border:1px solid var(--bd);border-radius:12px;padding:12px 14px;background:var(--card);display:grid;gap:8px}
+.aih2{display:flex;gap:10px;align-items:flex-start;font-size:14px}.aic{flex:none;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--acs);color:var(--ac)}
+.aiis.error .aic{background:#fde8e8;color:#a31d1d}.aiis.warning .aic{background:#fff4dd;color:#8a5a00}
+.aio,.ain{font-size:13.5px;padding:8px 10px;border-radius:8px;white-space:pre-wrap}.aio{background:#fdf0f0;color:#7a2222;text-decoration:line-through;text-decoration-color:#d99}.ain{background:#edf8f1;color:#17572f}
+.aiq{font-size:13px;color:var(--mut)}.aick{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--fg);font-weight:500;margin:0;letter-spacing:0}.aick input{width:auto;box-shadow:none;margin:0}
+.aibar{display:flex;gap:10px;flex-wrap:wrap}.aidis{font-size:12.5px;color:var(--mut);margin:2px 0 0}
+#cvaib{display:inline-flex;align-items:center;gap:8px}
+@media (max-width:640px){.aibar .copy,#cvaib{width:100%}}
+
+#aikey{margin:0 0 12px;padding:12px 14px;background:var(--bg);border-radius:12px}
+#aikey label{margin-bottom:6px}.aikr{display:flex;gap:8px;flex-wrap:wrap}.aikr input{flex:1;min-width:180px;padding:10px 14px;box-shadow:none}.aikr .copy{margin:0;padding:9px 16px}
+.aikn{font-size:12.5px;color:var(--mut);margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1 id="ttl"></h1>
+<div class="tabs" id="tabs"></div>
+<input id="q" type="search" autocomplete="off">
+<section class='cv' id='cv'><label class='copy' for='cvf' id='cvlb'></label> <select id='cvt'><option value='keep'>Yozuv: o’zgarmasin / Без изменений</option><option value='new' selected>Yozuv: Yangi alifbo (Ö Ğ Ş Ç)</option><option value='lat'>Yozuv: Lotin (hozirgi)</option><option value='cyr'>Ёзув: Кирилл</option><option value='rus'>Tarjima: Русский (ruscha)</option></select> <select id='cvl'><option value='uzb+tur+eng'>Skan tili: Yangi alifbo (Ö Ğ Ş Ç)</option><option value='uzb+eng'>Skan tili: Lotin (hozirgi)</option><option value='uzb_cyrl+rus'>Скан тили: Ўзбекча (кирилл)</option><option value='rus+eng'>Скан тили: Русский</option></select><input type='file' id='cvf' accept='application/pdf,image/*' hidden><div id='cvnote'></div><div id='cvst'></div><pre id='cvpv' hidden></pre><button class='copy' id='cvdl' hidden></button><div id='cvai' hidden><div class='aih'><b>AI huquqshunos</b><span>Matn va tarjimani tekshiradi, xatolarini ko‘rsatadi. Tuzatish faqat sizning ruxsatingiz bilan.</span></div><div id='aikey' hidden><label for='aik'>Anthropic API kalit (faqat shu kompyuterda saqlanadi)</label><div class='aikr'><input id='aik' type='password' autocomplete='off' placeholder='sk-ant-…'><button class='copy alt' id='aiks'>Saqlash</button><button class='copy alt' id='aikd' hidden>O‘chirish</button></div><div class='aikn'>Kalitni console.anthropic.com saytida olasiz. To‘lov kalit egasidan olinadi. Boshqa odamga bergan faylingizda kalitingizni qoldirmang.</div></div><button class='copy alt' id='cvaib'>AI bilan tekshirish</button><div id='cvair'></div></div></section>
+<section class='up' id='up' hidden><label class='copy' for='upf' id='uplb'></label><input type='file' id='upf' accept='image/*,application/pdf' hidden><div id='upst'></div></section>
+<div id="list"></div>
+<div id="form"></div>
+<div class='wrap' id='wrap' hidden><div class='paper' id='paper'></div></div>
+<textarea id='out' hidden></textarea>
+<div class='bar' id='bar' hidden><button class='copy' id='dl' hidden></button><button class='copy alt' id='cp'></button><button class='copy alt' id='del' hidden></button></div>
+</main>
+<script>
+const UI={
+ l:{t:"Hujjat shablonlari",ph:"Hujjat nomini yozing (masalan: ariza)",cp:"Matnni nusxalash",dl:"Word (.docx) yuklab olish",ok:"Nusxa olindi ✓",no:"Hujjat topilmadi"},
+ c:{t:"Ҳужжат шаблонлари",ph:"Ҳужжат номини ёзинг (масалан: ариза)",cp:"Матнни нусхалаш",dl:"Word (.docx) юклаб олиш",ok:"Нусха олинди ✓",no:"Ҳужжат топилмади"},
+ r:{t:"Шаблоны документов",ph:"Введите название документа (например: заявление)",cp:"Скопировать текст",dl:"Скачать Word (.docx)",ok:"Скопировано ✓",no:"Документ не найден"}};
+const TABS={n:"Yangi alifbo (Ö Ğ Ş Ç)",l:"Lotin (hozirgi)",c:"Ўзбекча (кирилл)",r:"Русский"};
+const FL={
+ org:{l:"Tashkilot",c:"Ташкилот",r:"Организация"},
+ pos:{l:"Lavozim",c:"Лавозим",r:"Должность"},
+ fio:{l:"F.I.Sh.",c:"Ф.И.Ш.",r:"Ф.И.О."},
+ from:{l:"Boshlanish sanasi",c:"Бошланиш санаси",r:"Дата начала"},
+ days:{l:"Kun soni",c:"Кун сони",r:"Количество дней"},
+ date:{l:"Sana",c:"Сана",r:"Дата"},
+ who:{l:"Ishonch bildirilgan shaxs",c:"Ишонч билдирилган шахс",r:"Доверенное лицо"},
+ what:{l:"Topshiriq",c:"Топшириқ",r:"Поручение"},
+ reason:{l:"Sabab",c:"Сабаб",r:"Причина"}};
+const T=[
+{k:"ariza tatil ta’til otpusk zayavlenie таътил ариза отпуск заявление",
+ title:{l:"Ta’til arizasi",c:"Таътил аризаси",r:"Заявление на отпуск"},
+ f:["org","pos","fio","from","days","date"],
+ b:{l:"{org} rahbariga\n{pos} {fio} dan\n\nARIZA\n\nMenga {from} sanasidan boshlab {days} kunlik yillik mehnat ta’tilini berishingizni so’rayman.\n\nSana: {date}\nImzo: __________",
+    c:"{org} раҳбарига\n{pos} {fio} дан\n\nАРИЗА\n\nМенга {from} санасидан бошлаб {days} кунлик йиллик меҳнат таътилини беришингизни сўрайман.\n\nСана: {date}\nИмзо: __________",
+    r:"Руководителю {org}\nот {pos} {fio}\n\nЗАЯВЛЕНИЕ\n\nПрошу предоставить мне ежегодный оплачиваемый отпуск с {from} на {days} календарных дней.\n\nДата: {date}\nПодпись: __________"}},
+{k:"ishonchnoma doverennost ишончнома доверенность",
+ title:{l:"Ishonchnoma",c:"Ишончнома",r:"Доверенность"},
+ f:["fio","who","what","date"],
+ b:{l:"ISHONCHNOMA\n\nMen, {fio}, ushbu ishonchnoma orqali {who}ga quyidagi ishni bajarishga ishonch bildiraman: {what}.\n\nIshonchnoma imzolangan kundan boshlab bir yil muddatga berildi.\n\nSana: {date}\nImzo: __________",
+    c:"ИШОНЧНОМА\n\nМен, {fio}, ушбу ишончнома орқали {who}га қуйидаги ишни бажаришга ишонч билдираман: {what}.\n\nИшончнома имзоланган кундан бошлаб бир йил муддатга берилди.\n\nСана: {date}\nИмзо: __________",
+    r:"ДОВЕРЕННОСТЬ\n\nЯ, {fio}, настоящей доверенностью уполномочиваю {who} выполнить следующее: {what}.\n\nДоверенность выдана сроком на один год.\n\nДата: {date}\nПодпись: __________"}},
+{k:"tushuntirish xati obyasnitelnaya tushuntirish тушунтириш хати объяснительная",
+ title:{l:"Tushuntirish xati",c:"Тушунтириш хати",r:"Объяснительная записка"},
+ f:["org","pos","fio","reason","date"],
+ b:{l:"{org} rahbariga\n{pos} {fio} dan\n\nTUSHUNTIRISH XATI\n\nQuyidagi sababga ko’ra holat yuzaga keldi: {reason}. Kelgusida bunday holat takrorlanmasligi uchun choralar ko’raman.\n\nSana: {date}\nImzo: __________",
+    c:"{org} раҳбарига\n{pos} {fio} дан\n\nТУШУНТИРИШ ХАТИ\n\nҚуйидаги сабабга кўра ҳолат юзага келди: {reason}. Келгусида бундай ҳолат такрорланмаслиги учун чоралар кўраман.\n\nСана: {date}\nИмзо: __________",
+    r:"Руководителю {org}\nот {pos} {fio}\n\nОБЪЯСНИТЕЛЬНАЯ ЗАПИСКА\n\nСообщаю, что ситуация возникла по следующей причине: {reason}. Обязуюсь не допускать подобного в дальнейшем.\n\nДата: {date}\nПодпись: __________"}}];
+Object.assign(FL,{
+ last:{l:"Oxirgi ish kuni",c:"Охирги иш куни",r:"Последний рабочий день"},
+ place:{l:"Taqdim etiladigan joy",c:"Тақдим этиладиган жой",r:"Место предъявления"},
+ giver:{l:"Pul bergan shaxs",c:"Пул берган шахс",r:"Кто передал деньги"},
+ taker:{l:"Pul olgan shaxs",c:"Пул олган шахс",r:"Кто получил деньги"},
+ amount:{l:"Summa (so’m)",c:"Сумма (сўм)",r:"Сумма (сум)"},
+ p1:{l:"Sotuvchi",c:"Сотувчи",r:"Продавец"},
+ p2:{l:"Xaridor",c:"Харидор",r:"Покупатель"},
+ item:{l:"Mol-mulk",c:"Мол-мулк",r:"Предмет продажи"},
+ lord:{l:"Ijaraga beruvchi",c:"Ижарага берувчи",r:"Арендодатель"},
+ tenant:{l:"Ijarachi",c:"Ижарачи",r:"Арендатор"},
+ addr:{l:"Manzil",c:"Манзил",r:"Адрес"},
+ term:{l:"Muddat",c:"Муддат",r:"Срок"}});
+T.push(
+{k:"ishga qabul ariza qabul prinyat priem ишга қабул ариза принять приём прием",
+ title:{l:"Ishga qabul arizasi",c:"Ишга қабул аризаси",r:"Заявление о приёме на работу"},
+ f:["org","pos","fio","from","date"],
+ b:{l:"{org} rahbariga\n{fio} dan\n\nARIZA\n\nMeni {from} sanasidan boshlab {pos} lavozimiga ishga qabul qilishingizni so’rayman.\n\nSana: {date}\nImzo: __________",
+    c:"{org} раҳбарига\n{fio} дан\n\nАРИЗА\n\nМени {from} санасидан бошлаб {pos} лавозимига ишга қабул қилишингизни сўрайман.\n\nСана: {date}\nИмзо: __________",
+    r:"Руководителю {org}\nот {fio}\n\nЗАЯВЛЕНИЕ\n\nПрошу принять меня на должность {pos} с {from}.\n\nДата: {date}\nПодпись: __________"}},
+{k:"ishdan bushash boshash ariza uvolnenie увольнение ишдан бўшаш ариза",
+ title:{l:"Ishdan bo’shash arizasi",c:"Ишдан бўшаш аризаси",r:"Заявление об увольнении"},
+ f:["org","pos","fio","last","date"],
+ b:{l:"{org} rahbariga\n{pos} {fio} dan\n\nARIZA\n\nMenni o’z xohishimga ko’ra {last} sanasidan boshlab ishdan bo’shatishingizni so’rayman.\n\nSana: {date}\nImzo: __________",
+    c:"{org} раҳбарига\n{pos} {fio} дан\n\nАРИЗА\n\nМени ўз хоҳишимга кўра {last} санасидан бошлаб ишдан бўшатишингизни сўрайман.\n\nСана: {date}\nИмзо: __________",
+    r:"Руководителю {org}\nот {pos} {fio}\n\nЗАЯВЛЕНИЕ\n\nПрошу уволить меня по собственному желанию с {last}.\n\nДата: {date}\nПодпись: __________"}},
+{k:"malumotnoma spravka справка маълумотнома",
+ title:{l:"Ma’lumotnoma",c:"Маълумотнома",r:"Справка с места работы"},
+ f:["org","pos","fio","place","date"],
+ b:{l:"MA’LUMOTNOMA\n\nUshbu ma’lumotnoma {fio}ning {org} tashkilotida {pos} lavozimida ishlayotganligi haqida berildi.\n\nMa’lumotnoma {place}ga taqdim etish uchun berildi.\n\nRahbar: __________\nSana: {date}",
+    c:"МАЪЛУМОТНОМА\n\nУшбу маълумотнома {fio}нинг {org} ташкилотида {pos} лавозимида ишлаётганлиги ҳақида берилди.\n\nМаълумотнома {place}га тақдим этиш учун берилди.\n\nРаҳбар: __________\nСана: {date}",
+    r:"СПРАВКА\n\nДана {fio} в том, что он(а) работает в {org} в должности {pos}.\n\nСправка выдана для предоставления в {place}.\n\nРуководитель: __________\nДата: {date}"}},
+{k:"tavsifnoma harakteristika характеристика тавсифнома",
+ title:{l:"Tavsifnoma",c:"Тавсифнома",r:"Характеристика"},
+ f:["org","pos","fio","date"],
+ b:{l:"TAVSIFNOMA\n\n{fio} {org} tashkilotida {pos} lavozimida ishlaydi. O’z ishiga mas’uliyat bilan yondashadi, mehnat intizomiga rioya qiladi, jamoada hurmatga sazovor.\n\nRahbar: __________\nSana: {date}",
+    c:"ТАВСИФНОМА\n\n{fio} {org} ташкилотида {pos} лавозимида ишлайди. Ўз ишига масъулият билан ёндашади, меҳнат интизомига риоя қилади, жамоада ҳурматга сазовор.\n\nРаҳбар: __________\nСана: {date}",
+    r:"ХАРАКТЕРИСТИКА\n\n{fio} работает в {org} в должности {pos}. Относится к работе ответственно, соблюдает трудовую дисциплину, пользуется уважением в коллективе.\n\nРуководитель: __________\nДата: {date}"}},
+{k:"tilxat raspiska расписка тилхат qarz",
+ title:{l:"Tilxat",c:"Тилхат",r:"Расписка"},
+ f:["giver","taker","amount","date"],
+ b:{l:"TILXAT\n\nMen, {taker}, {giver}dan {amount} so’m pul oldim va uni belgilangan muddatda qaytarishga majburman.\n\nSana: {date}\nImzo: __________",
+    c:"ТИЛХАТ\n\nМен, {taker}, {giver}дан {amount} сўм пул олдим ва уни белгиланган муддатда қайтаришга мажбурман.\n\nСана: {date}\nИмзо: __________",
+    r:"РАСПИСКА\n\nЯ, {taker}, получил(а) от {giver} денежную сумму {amount} сум и обязуюсь вернуть её в установленный срок.\n\nДата: {date}\nПодпись: __________"}},
+{k:"moddiy yordam materialnaya pomosh материальная помощь моддий ёрдам ariza",
+ title:{l:"Moddiy yordam arizasi",c:"Моддий ёрдам аризаси",r:"Заявление о материальной помощи"},
+ f:["org","pos","fio","reason","date"],
+ b:{l:"{org} rahbariga\n{pos} {fio} dan\n\nARIZA\n\n{reason} sababli menga moddiy yordam ajratishingizni so’rayman.\n\nSana: {date}\nImzo: __________",
+    c:"{org} раҳбарига\n{pos} {fio} дан\n\nАРИЗА\n\n{reason} сабабли менга моддий ёрдам ажратишингизни сўрайман.\n\nСана: {date}\nИмзо: __________",
+    r:"Руководителю {org}\nот {pos} {fio}\n\nЗАЯВЛЕНИЕ\n\nПрошу оказать мне материальную помощь в связи с: {reason}.\n\nДата: {date}\nПодпись: __________"}},
+{k:"oldi-sotdi oldisotdi shartnoma kupli-prodazhi договор купли-продажи олди-сотди",
+ title:{l:"Oldi-sotdi shartnomasi",c:"Олди-сотди шартномаси",r:"Договор купли-продажи"},
+ f:["p1","p2","item","amount","date"],
+ b:{l:"OLDI-SOTDI SHARTNOMASI\n\n{date}\n\nSotuvchi {p1} va xaridor {p2} quyidagilar haqida shartnoma tuzdilar:\n\n1. Sotuvchi {item}ni xaridorga sotadi, xaridor uni qabul qilib, {amount} so’m to’laydi.\n2. To’lov shartnoma imzolangan kuni to’liq amalga oshiriladi.\n3. Tomonlar o’z majburiyatlarini bajarmasa, amaldagi qonunchilikka muvofiq javob beradi.\n\nSotuvchi: __________   Xaridor: __________",
+    c:"ОЛДИ-СОТДИ ШАРТНОМАСИ\n\n{date}\n\nСотувчи {p1} ва харидор {p2} қуйидагилар ҳақида шартнома тузди:\n\n1. Сотувчи {item}ни харидорга сотади, харидор уни қабул қилиб, {amount} сўм тўлайди.\n2. Тўлов шартнома имзоланган куни тўлиқ амалга оширилади.\n3. Томонлар ўз мажбуриятларини бажармаса, амалдаги қонунчиликка мувофиқ жавоб беради.\n\nСотувчи: __________   Харидор: __________",
+    r:"ДОГОВОР КУПЛИ-ПРОДАЖИ\n\n{date}\n\nПродавец {p1} и покупатель {p2} заключили настоящий договор о нижеследующем:\n\n1. Продавец продаёт, а покупатель принимает {item} и оплачивает {amount} сум.\n2. Оплата производится полностью в день подписания договора.\n3. За неисполнение обязательств стороны несут ответственность в соответствии с действующим законодательством.\n\nПродавец: __________   Покупатель: __________"}},
+{k:"ijara shartnoma arenda аренда договор ижара",
+ title:{l:"Ijara shartnomasi",c:"Ижара шартномаси",r:"Договор аренды"},
+ f:["lord","tenant","addr","amount","term","date"],
+ b:{l:"IJARA SHARTNOMASI\n\n{date}\n\nIjaraga beruvchi {lord} va ijarachi {tenant} quyidagilar haqida shartnoma tuzdilar:\n\n1. Ijaraga beruvchi {addr} manzilidagi xonadonni {term} muddatga ijaraga beradi.\n2. Ijara haqi oyiga {amount} so’mni tashkil etadi.\n3. Ijarachi xonadonni asrab-avaylashga va o’z vaqtida to’lov qilishga majbur.\n\nIjaraga beruvchi: __________   Ijarachi: __________",
+    c:"ИЖАРА ШАРТНОМАСИ\n\n{date}\n\nИжарага берувчи {lord} ва ижарачи {tenant} қуйидагилар ҳақида шартнома тузди:\n\n1. Ижарага берувчи {addr} манзилидаги хонадонни {term} муддатга ижарага беради.\n2. Ижара ҳақи ойига {amount} сўмни ташкил этади.\n3. Ижарачи хонадонни асраб-авайлашга ва ўз вақтида тўлов қилишга мажбур.\n\nИжарага берувчи: __________   Ижарачи: __________",
+    r:"ДОГОВОР АРЕНДЫ\n\n{date}\n\nАрендодатель {lord} и арендатор {tenant} заключили настоящий договор о нижеследующем:\n\n1. Арендодатель передаёт в аренду жильё по адресу {addr} на срок {term}.\n2. Арендная плата составляет {amount} сум в месяц.\n3. Арендатор обязуется бережно относиться к жилью и вносить плату своевременно.\n\nАрендодатель: __________   Арендатор: __________"}},
+{k:"shikoyat zhaloba жалоба шикоят",
+ title:{l:"Shikoyat arizasi",c:"Шикоят аризаси",r:"Жалоба"},
+ f:["org","fio","addr","reason","date"],
+ b:{l:"{org} rahbariga\n{fio} dan\nManzil: {addr}\n\nSHIKOYAT\n\nQuyidagi holat yuzasidan shikoyat qilaman: {reason}. Masalani ko’rib chiqib, choralar ko’rishingizni so’rayman.\n\nSana: {date}\nImzo: __________",
+    c:"{org} раҳбарига\n{fio} дан\nМанзил: {addr}\n\nШИКОЯТ\n\nҚуйидаги ҳолат юзасидан шикоят қиламан: {reason}. Масалани кўриб чиқиб, чоралар кўришингизни сўрайман.\n\nСана: {date}\nИмзо: __________",
+    r:"Руководителю {org}\nот {fio}\nАдрес: {addr}\n\nЖАЛОБА\n\nОбращаюсь с жалобой по следующему поводу: {reason}. Прошу рассмотреть вопрос и принять меры.\n\nДата: {date}\nПодпись: __________"}});
+Object.assign(FL,{
+ num:{l:"Buyruq raqami",c:"Буйруқ рақами",r:"Номер приказа"},
+ boss:{l:"Rahbar F.I.Sh.",c:"Раҳбар Ф.И.Ш.",r:"Руководитель Ф.И.О."},
+ newpos:{l:"Yangi lavozim",c:"Янги лавозим",r:"Новая должность"}});
+const HD={l:"{org}\n\nBUYRUQ № {num}\n{date}\n\n",c:"{org}\n\nБУЙРУҚ № {num}\n{date}\n\n",r:"{org}\n\nПРИКАЗ № {num}\n{date}\n\n"};
+const FT={l:"\n\nRahbar: {boss}   Imzo: __________",c:"\n\nРаҳбар: {boss}   Имзо: __________",r:"\n\nРуководитель: {boss}   Подпись: __________"};
+T.push(
+{k:"buyruq prikaz приказ буйруқ ishga qabul qilish принять приём приём на работу",
+ title:{l:"Buyruq: ishga qabul qilish",c:"Буйруқ: ишга қабул қилиш",r:"Приказ о приёме на работу"},
+ f:["org","num","date","fio","pos","from","boss"],
+ b:{l:HD.l+"Ishga qabul qilish to’g’risida\n\n{fio} {from} sanasidan boshlab {pos} lavozimiga ishga qabul qilinsin.\n\nAsos: {fio}ning arizasi."+FT.l,
+    c:HD.c+"Ишга қабул қилиш тўғрисида\n\n{fio} {from} санасидан бошлаб {pos} лавозимига ишга қабул қилинсин.\n\nАсос: {fio}нинг аризаси."+FT.c,
+    r:HD.r+"О приёме на работу\n\nПринять {fio} на должность {pos} с {from}.\n\nОснование: заявление {fio}."+FT.r}},
+{k:"buyruq prikaz приказ буйруқ ishdan bushatish bo’shatish uvolnenie увольнение ишдан бўшатиш",
+ title:{l:"Buyruq: ishdan bo’shatish",c:"Буйруқ: ишдан бўшатиш",r:"Приказ об увольнении"},
+ f:["org","num","date","fio","pos","last","boss"],
+ b:{l:HD.l+"Mehnat shartnomasini bekor qilish to’g’risida\n\n{pos} {fio} o’z xohishiga ko’ra {last} sanasidan boshlab ishdan bo’shatilsin.\n\nAsos: {fio}ning arizasi."+FT.l,
+    c:HD.c+"Меҳнат шартномасини бекор қилиш тўғрисида\n\n{pos} {fio} ўз хоҳишига кўра {last} санасидан бошлаб ишдан бўшатилсин.\n\nАсос: {fio}нинг аризаси."+FT.c,
+    r:HD.r+"О прекращении трудового договора\n\nУволить {fio}, {pos}, по собственному желанию с {last}.\n\nОснование: заявление {fio}."+FT.r}},
+{k:"buyruq prikaz приказ буйруқ tatil ta’til otpusk отпуск таътил",
+ title:{l:"Buyruq: ta’til berish",c:"Буйруқ: таътил бериш",r:"Приказ о предоставлении отпуска"},
+ f:["org","num","date","fio","pos","from","days","boss"],
+ b:{l:HD.l+"Mehnat ta’tili berish to’g’risida\n\n{pos} {fio}ga {from} sanasidan boshlab {days} kunlik yillik mehnat ta’tili berilsin.\n\nAsos: {fio}ning arizasi."+FT.l,
+    c:HD.c+"Меҳнат таътили бериш тўғрисида\n\n{pos} {fio}га {from} санасидан бошлаб {days} кунлик йиллик меҳнат таътили берилсин.\n\nАсос: {fio}нинг аризаси."+FT.c,
+    r:HD.r+"О предоставлении отпуска\n\nПредоставить {fio}, {pos}, ежегодный оплачиваемый отпуск с {from} на {days} календарных дней.\n\nОснование: заявление {fio}."+FT.r}},
+{k:"buyruq prikaz приказ буйруқ otkazish o’tkazish perevod перевод boshqa lavozim ўтказиш",
+ title:{l:"Buyruq: boshqa lavozimga o’tkazish",c:"Буйруқ: бошқа лавозимга ўтказиш",r:"Приказ о переводе на другую должность"},
+ f:["org","num","date","fio","pos","newpos","from","boss"],
+ b:{l:HD.l+"Boshqa lavozimga o’tkazish to’g’risida\n\n{pos} {fio} {from} sanasidan boshlab {newpos} lavozimiga o’tkazilsin.\n\nAsos: {fio}ning arizasi."+FT.l,
+    c:HD.c+"Бошқа лавозимга ўтказиш тўғрисида\n\n{pos} {fio} {from} санасидан бошлаб {newpos} лавозимига ўтказилсин.\n\nАсос: {fio}нинг аризаси."+FT.c,
+    r:HD.r+"О переводе на другую должность\n\nПеревести {fio} с должности {pos} на должность {newpos} с {from}.\n\nОснование: заявление {fio}."+FT.r}});
+Object.assign(FL,{
+ city:{l:'Shahar',c:'Шаҳар',r:'Город'},
+ pass1:{l:'Sotuvchi pasporti (seriya, raqam)',c:'Сотувчи паспорти (серия, рақам)',r:'Паспорт продавца (серия, номер)'},
+ pass2:{l:'Xaridor pasporti (seriya, raqam)',c:'Харидор паспорти (серия, рақам)',r:'Паспорт покупателя (серия, номер)'},
+ ad1:{l:'Sotuvchi manzili',c:'Сотувчи манзили',r:'Адрес продавца'},
+ ad2:{l:'Xaridor manzili',c:'Харидор манзили',r:'Адрес покупателя'},
+ words:{l:'Summa yozuvda',c:'Сумма ёзувда',r:'Сумма прописью'}});
+T.splice(T.findIndex(t=>t.title.l==='Oldi-sotdi shartnomasi'),1);
+T.push({k:'oldi-sotdi oldisotdi shartnoma kupli-prodazhi договор купли-продажи олди-сотди',
+ title:{l:'Oldi-sotdi shartnomasi',c:'Олди-сотди шартномаси',r:'Договор купли-продажи'},
+ f:['city','date','p1','pass1','ad1','p2','pass2','ad2','item','amount','words'],
+ b:{l:'OLDI-SOTDI SHARTNOMASI\n\n{city}   {date}\n\n{p1}, pasport: {pass1}, keyingi o’rinlarda – Sotuvchi, bir tomondan, va {p2}, pasport: {pass2}, keyingi o’rinlarda – Xaridor, ikkinchi tomondan, birgalikda – Tomonlar, quyidagilar haqida ushbu shartnomani tuzdilar:\n\n1. SHARTNOMA PREDMETI\n\n1.1. Sotuvchi o’ziga tegishli quyidagi mol-mulkni: {item} (keyingi o’rinlarda – Mol-mulk) Xaridorga mulk qilib topshirish majburiyatini, Xaridor esa uni qabul qilib olish va uning uchun shartnomada belgilangan haqni to’lash majburiyatini oladi.\n1.2. Sotuvchi Mol-mulk o’zining mulki ekanligini, u boshqa shaxsga sotilmaganligini, garovga qo’yilmaganligini, taqiq yoki xatlov ostida emasligini va uchinchi shaxslarning huquqlari bilan bog’liq emasligini kafolatlaydi.\n\n2. NARX VA HISOB-KITOB TARTIBI\n\n2.1. Mol-mulkning narxi {amount} ({words}) so’mni tashkil etadi.\n2.2. Xaridor to’lovni shartnoma imzolangan kuni naqd pul yoki Sotuvchining hisobvarag’iga o’tkazish yo’li bilan to’liq amalga oshiradi. To’lov qabul qilinganligi Sotuvchi tomonidan yozma ravishda tasdiqlanadi.\n\n3. MOL-MULKNI TOPSHIRISH\n\n3.1. Mol-mulk Xaridorga qabul qilish-topshirish dalolatnomasi imzolangan kuni topshiriladi, Sotuvchi unga tegishli barcha hujjatlarni ham topshiradi.\n3.2. Mol-mulkka bo’lgan mulk huquqi u topshirilgan paytdan, qonunchilikka ko’ra davlat ro’yxatidan o’tkazilishi talab etiladigan mol-mulk uchun esa ro’yxatdan o’tkazilgan paytdan boshlab Xaridorga o’tadi.\n\n4. TOMONLARNING MAJBURIYATLARI\n\n4.1. Sotuvchi Mol-mulkni shartnomada belgilangan holatda topshirishi va uning sifati hamda kamchiliklari to’g’risida to’liq ma’lumot berishi shart.\n4.2. Xaridor Mol-mulkni qabul qilib olishi va uning narxini o’z vaqtida to’lashi shart.\n\n5. JAVOBGARLIK VA NIZOLARNI HAL ETISH\n\n5.1. Tomonlar shartnoma majburiyatlarini bajarmagan yoki lozim darajada bajarmagan taqdirda, O’zbekiston Respublikasining amaldagi qonunchiligiga muvofiq javobgar bo’ladilar.\n5.2. Tomonlar o’zlariga bog’liq bo’lmagan favqulodda va oldini olib bo’lmaydigan holatlar sababli majburiyatlarini bajara olmasa, javobgarlikdan ozod etiladilar.\n5.3. Nizolar muzokaralar yo’li bilan hal etiladi, kelishuvga erishilmasa, qonunchilikda belgilangan tartibda sudda ko’riladi.\n\n6. YAKUNIY QOIDALAR\n\n6.1. Shartnoma imzolangan paytdan kuchga kiradi va Tomonlar majburiyatlarini to’liq bajarguncha amal qiladi.\n6.2. Shartnomaga o’zgartirish va qo’shimchalar faqat yozma shaklda, ikkala Tomon imzolagan taqdirdagina haqiqiy hisoblanadi.\n6.3. Shartnoma teng yuridik kuchga ega ikki nusxada tuzildi, har bir Tomonda bittadan nusxa saqlanadi.\n\n7. TOMONLARNING MA’LUMOTLARI VA IMZOLARI\n\nSotuvchi: {p1}\nPasport: {pass1}\nManzil: {ad1}\nImzo: __________\n\n \n\nXaridor: {p2}\nPasport: {pass2}\nManzil: {ad2}\nImzo: __________',
+ c:'ОЛДИ-СОТДИ ШАРТНОМАСИ\n\n{city}   {date}\n\n{p1}, паспорт: {pass1}, кейинги ўринларда – Сотувчи, бир томондан, ва {p2}, паспорт: {pass2}, кейинги ўринларда – Харидор, иккинчи томондан, биргаликда – Томонлар, қуйидагилар ҳақида ушбу шартномани тузди:\n\n1. ШАРТНОМА ПРЕДМЕТИ\n\n1.1. Сотувчи ўзига тегишли қуйидаги мол-мулкни: {item} (кейинги ўринларда – Мол-мулк) Харидорга мулк қилиб топшириш мажбуриятини, Харидор эса уни қабул қилиб олиш ва унинг учун шартномада белгиланган ҳақни тўлаш мажбуриятини олади.\n1.2. Сотувчи Мол-мулк ўзининг мулки эканлигини, у бошқа шахсга сотилмаганлигини, гаровга қўйилмаганлигини, тақиқ ёки хатлов остида эмаслигини ва учинчи шахсларнинг ҳуқуқлари билан боғлиқ эмаслигини кафолатлайди.\n\n2. НАРХ ВА ҲИСОБ-КИТОБ ТАРТИБИ\n\n2.1. Мол-мулкнинг нархи {amount} ({words}) сўмни ташкил этади.\n2.2. Харидор тўловни шартнома имзоланган куни нақд пул ёки Сотувчининг ҳисобварағига ўтказиш йўли билан тўлиқ амалга оширади. Тўлов қабул қилинганлиги Сотувчи томонидан ёзма равишда тасдиқланади.\n\n3. МОЛ-МУЛКНИ ТОПШИРИШ\n\n3.1. Мол-мулк Харидорга қабул қилиш-топшириш далолатномаси имзоланган куни топширилади, Сотувчи унга тегишли барча ҳужжатларни ҳам топширади.\n3.2. Мол-мулкка бўлган мулк ҳуқуқи у топширилган пайтдан, қонунчиликка кўра давлат рўйхатидан ўтказилиши талаб этиладиган мол-мулк учун эса рўйхатдан ўтказилган пайтдан бошлаб Харидорга ўтади.\n\n4. ТОМОНЛАРНИНГ МАЖБУРИЯТЛАРИ\n\n4.1. Сотувчи Мол-мулкни шартномада белгиланган ҳолатда топшириши ва унинг сифати ҳамда камчиликлари тўғрисида тўлиқ маълумот бериши шарт.\n4.2. Харидор Мол-мулкни қабул қилиб олиши ва унинг нархини ўз вақтида тўлаши шарт.\n\n5. ЖАВОБГАРЛИК ВА НИЗОЛАРНИ ҲАЛ ЭТИШ\n\n5.1. Томонлар шартнома мажбуриятларини бажармаган ёки лозим даражада бажармаган тақдирда, Ўзбекистон Республикасининг амалдаги қонунчилигига мувофиқ жавобгар бўладилар.\n5.2. Томонлар ўзларига боғлиқ бўлмаган фавқулодда ва олдини олиб бўлмайдиган ҳолатлар сабабли мажбуриятларини бажара олмаса, жавобгарликдан озод этиладилар.\n5.3. Низолар музокаралар йўли билан ҳал этилади, келишувга эришилмаса, қонунчиликда белгиланган тартибда судда кўрилади.\n\n6. ЯКУНИЙ ҚОИДАЛАР\n\n6.1. Шартнома имзоланган пайтдан кучга киради ва Томонлар мажбуриятларини тўлиқ бажаргунча амал қилади.\n6.2. Шартномага ўзгартириш ва қўшимчалар фақат ёзма шаклда, иккала Томон имзолаган тақдирдагина ҳақиқий ҳисобланади.\n6.3. Шартнома тенг юридик кучга эга икки нусхада тузилди, ҳар бир Томонда биттадан нусха сақланади.\n\n7. ТОМОНЛАРНИНГ МАЪЛУМОТЛАРИ ВА ИМЗОЛАРИ\n\nСотувчи: {p1}\nПаспорт: {pass1}\nМанзил: {ad1}\nИмзо: __________\n\n \n\nХаридор: {p2}\nПаспорт: {pass2}\nМанзил: {ad2}\nИмзо: __________',
+ r:'ДОГОВОР КУПЛИ-ПРОДАЖИ\n\n{city}   {date}\n\n{p1}, паспорт: {pass1}, именуемый(ая) в дальнейшем «Продавец», с одной стороны, и {p2}, паспорт: {pass2}, именуемый(ая) в дальнейшем «Покупатель», с другой стороны, совместно именуемые «Стороны», заключили настоящий договор о нижеследующем:\n\n1. ПРЕДМЕТ ДОГОВОРА\n\n1.1. Продавец обязуется передать в собственность Покупателя принадлежащее ему имущество: {item} (далее – Имущество), а Покупатель обязуется принять Имущество и уплатить за него установленную договором цену.\n1.2. Продавец гарантирует, что Имущество принадлежит ему на праве собственности, никому не продано, не заложено, не находится под запретом или арестом и не обременено правами третьих лиц.\n\n2. ЦЕНА И ПОРЯДОК РАСЧЁТОВ\n\n2.1. Цена Имущества составляет {amount} ({words}) сум.\n2.2. Покупатель оплачивает всю сумму в день подписания договора наличными либо переводом на счёт Продавца. Получение оплаты подтверждается Продавцом в письменной форме.\n\n3. ПЕРЕДАЧА ИМУЩЕСТВА\n\n3.1. Имущество передаётся Покупателю в день подписания акта приёма-передачи, при этом Продавец передаёт и все относящиеся к нему документы.\n3.2. Право собственности на Имущество переходит к Покупателю с момента его передачи, а на имущество, подлежащее государственной регистрации по закону, – с момента такой регистрации.\n\n4. ОБЯЗАННОСТИ СТОРОН\n\n4.1. Продавец обязан передать Имущество в состоянии, определённом договором, и предоставить полную информацию о его качестве и недостатках.\n4.2. Покупатель обязан принять Имущество и своевременно оплатить его цену.\n\n5. ОТВЕТСТВЕННОСТЬ И РАЗРЕШЕНИЕ СПОРОВ\n\n5.1. За неисполнение или ненадлежащее исполнение обязательств Стороны несут ответственность в соответствии с действующим законодательством Республики Узбекистан.\n5.2. Стороны освобождаются от ответственности, если неисполнение вызвано чрезвычайными и непредотвратимыми обстоятельствами, не зависящими от них.\n5.3. Споры разрешаются путём переговоров, а при недостижении согласия – в суде в порядке, установленном законодательством.\n\n6. ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ\n\n6.1. Договор вступает в силу с момента подписания и действует до полного исполнения Сторонами своих обязательств.\n6.2. Изменения и дополнения к договору действительны только в письменной форме и при подписании обеими Сторонами.\n6.3. Договор составлен в двух экземплярах, имеющих равную юридическую силу, по одному для каждой Стороны.\n\n7. СВЕДЕНИЯ О СТОРОНАХ И ПОДПИСИ\n\nПродавец: {p1}\nПаспорт: {pass1}\nАдрес: {ad1}\nПодпись: __________\n\n \n\nПокупатель: {p2}\nПаспорт: {pass2}\nАдрес: {ad2}\nПодпись: __________'}});
+Object.assign(FL,{pa:{l:'Ishonch beruvchi pasporti',c:'Ишонч берувчи паспорти',r:'Паспорт доверителя'},pb:{l:'Vakil pasporti',c:'Вакил паспорти',r:'Паспорт представителя'}});
+T.splice(T.findIndex(t=>t.title.l==='Ishonchnoma'),1);
+T.push({k:'ishonchnoma doverennost ишончнома доверенность',title:{l:'Ishonchnoma',c:'Ишончнома',r:'Доверенность'},f:['city','date','fio','pa','who','pb','what','term'],
+b:{l:'ISHONCHNOMA\n\n{city}   {date}\n\nMen, {fio}, pasport: {pa}, ushbu ishonchnoma bilan {who}ga (pasport: {pb}) mening nomimdan quyidagi ishni bajarishga ishonch bildiraman:\n\n{what}.\n\nUshbu ishonchnoma bo’yicha vakil o’z vakolatlarini boshqa shaxsga o’tkazish huquqiga ega emas. Ishonchnoma {term} muddatga beriladi.\n\nIshonch beruvchi: {fio}\nImzo: __________',
+c:'ИШОНЧНОМА\n\n{city}   {date}\n\nМен, {fio}, паспорт: {pa}, ушбу ишончнома билан {who}га (паспорт: {pb}) менинг номимдан қуйидаги ишни бажаришга ишонч билдираман:\n\n{what}.\n\nУшбу ишончнома бўйича вакил ўз ваколатларини бошқа шахсга ўтказиш ҳуқуқига эга эмас. Ишончнома {term} муддатга берилади.\n\nИшонч берувчи: {fio}\nИмзо: __________',
+r:'ДОВЕРЕННОСТЬ\n\n{city}   {date}\n\nЯ, {fio}, паспорт: {pa}, настоящей доверенностью уполномочиваю {who} (паспорт: {pb}) от моего имени совершить следующее:\n\n{what}.\n\nПредставитель не вправе передоверять полномочия другому лицу. Доверенность выдана на срок: {term}.\n\nДоверитель: {fio}\nПодпись: __________'}});
+Object.assign(UI.l,{up:'Hujjat rasmi yoki PDF’dan shablon yaratish',hint:'Rasm Claude’ga yuboriladi; shaxsiy ma’lumotlar bo’sh joylarga almashtiriladi.',w:'Shablon tayyorlanmoqda...',e:'Shablon yaratilmadi. Rasm aniq ekanini tekshirib, qayta urinib ko’ring.'});
+Object.assign(UI.c,{up:'Ҳужжат расми ёки PDF’дан шаблон яратиш',hint:'Расм Claude’га юборилади; шахсий маълумотлар бўш жойларга алмаштирилади.',w:'Шаблон тайёрланмоқда...',e:'Шаблон яратилмади. Расм аниқ эканини текшириб, қайта уриниб кўринг.'});
+Object.assign(UI.r,{up:'Создать шаблон по фото или PDF документа',hint:'Изображение отправляется Claude; личные данные заменяются полями.',w:'Готовлю шаблон...',e:'Не удалось создать шаблон. Проверьте чёткость снимка и попробуйте снова.'});
+Object.assign(UI.l,{saved:'Shablon saqlandi. Keyingi safar qidiruvdan topiladi.',nosave:'Shablon yaratildi, lekin saqlanmadi.',del:'Saqlanganini o’chirish',sure:'Aniq o’chirilsinmi? Yana bosing',noai:'Rasm yoki PDF’dan shablon yaratish faqat Claude ichida ishlaydi.'});
+Object.assign(UI.c,{saved:'Шаблон сақланди. Кейинги сафар қидирувдан топилади.',nosave:'Шаблон яратилди, лекин сақланмади.',del:'Сақланганини ўчириш',sure:'Аниқ ўчирилсинми? Яна босинг',noai:'Расм ёки PDF’дан шаблон яратиш фақат Claude ичида ишлайди.'});
+Object.assign(UI.r,{saved:'Шаблон сохранён. В следующий раз его можно найти поиском.',nosave:'Шаблон создан, но не сохранён.',del:'Удалить сохранённый',sure:'Удалить? Нажмите ещё раз',noai:'Создание шаблона по фото или PDF работает только внутри Claude.'});
+Object.assign(UI.l,{cvb:'PDF yoki rasmni Word’ga o’tkazish',cvn:'Fayl yuklash. PDF matni Word’ga ko’chiriladi; skan yoki rasm bo’lsa, matn tanib olinadi (internet kerak). Jadval va rasmlar saqlanmaydi.',cvw:'Fayl o’qilmoqda...',cvocr:'Skan matni tanilmoqda',cvdone:'Tayyor: {n} ta abzats. Yuklashdan oldin matnni tekshirib chiqing.',cverr:'Faylni o’tkazib bo’lmadi. PDF buzilmaganini tekshiring, skan uchun internet va to’g’ri til kerak.'});
+Object.assign(UI.c,{cvb:'PDF ёки расмни Word’га ўтказиш',cvn:'Файл юклаш. PDF матни Word’га кўчирилади; скан ёки расм бўлса, матн таниб олинади (интернет керак). Жадвал ва расмлар сақланмайди.',cvw:'Файл ўқилмоқда...',cvocr:'Скан матни танилмоқда',cvdone:'Тайёр: {n} та абзац. Юклашдан олдин матнни текшириб чиқинг.',cverr:'Файлни ўтказиб бўлмади. PDF бузилмаганини текширинг, скан учун интернет ва тўғри тил керак.'});
+Object.assign(UI.r,{cvb:'Перевести PDF или фото в Word',cvn:'Загрузите файл. Текст PDF переносится в Word; для скана или фото текст распознаётся (нужен интернет). Таблицы и картинки не сохраняются.',cvw:'Читаю файл...',cvocr:'Распознаю текст скана',cvdone:'Готово: абзацев — {n}. Проверьте текст перед скачиванием.',cverr:'Не удалось преобразовать файл. Проверьте, что PDF не повреждён; для скана нужны интернет и верный язык.'});
+Object.assign(UI.l,{cvtbl:'jadval: {t} ta'});Object.assign(UI.c,{cvtbl:'жадвал: {t} та'});Object.assign(UI.r,{cvtbl:'таблиц: {t}'});
+let UN=0,DB_=null,AI=true;
+const LS='shablon_custom_v1';
+function lsAll(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
+function lsSet(o){try{localStorage.setItem(LS,JSON.stringify(o));return true}catch(e){return false}}
+async function getDb(){if(DB_)return DB_;try{if(window.claude&&claude.use)DB_=await claude.use('db')}catch(e){}return DB_}
+function addCustom(rec,id){const p='c'+id.replace(/\W/g,'')+'_',keys=[];const body=rec.body.replace(/\{(\w+)\}/g,(m,k)=>'{'+p+k.replace(/\W/g,'')+'}');
+(rec.fields||[]).forEach(x=>{const k=p+x.key;if(!keys.includes(k)){keys.push(k);FL[k]={l:x.label,c:x.label,r:x.label}}});
+body.replace(/\{(\w+)\}/g,(m,k)=>{if(!FL[k]){FL[k]={l:k,c:k,r:k}}if(!keys.includes(k))keys.push(k);return m});
+T.push({k:rec.title,title:{l:rec.title,c:rec.title,r:rec.title},f:keys,b:{l:body,c:body,r:body},dbid:id});ensureN()}
+async function saveCustom(rec,id){const st=document.getElementById('upst');const data={title:rec.title,body:rec.body,fields:rec.fields,created:Date.now()};
+try{const d=await getDb();if(d){await d.collection('templates').doc(id).set(data);st.textContent=UI[lang].saved;return}}catch(e){}
+const o=lsAll();o[id]=data;st.textContent=lsSet(o)?UI[lang].saved:UI[lang].nosave}
+async function loadCustom(){let recs=[];try{const d=await getDb();if(d){const s=await d.collection('templates').orderBy('created','asc').get();recs=s.docs.map(x=>({id:x.id,x:x.data()}))}else{const o=lsAll();recs=Object.keys(o).sort((a,b)=>(o[a].created||0)-(o[b].created||0)).map(id=>({id,x:o[id]}))}}catch(e){}
+recs.forEach(({id,x})=>{if(x&&x.title&&x.body&&!T.some(t=>t.dbid===id))addCustom({title:String(x.title),body:String(x.body),fields:Array.isArray(x.fields)?x.fields.map(f=>({key:String(f.key).replace(/\W/g,''),label:String(f.label)})):[]},id)});list()}
+async function delCustom(){const t=T[sel],b=document.getElementById('del');if(!t||!t.dbid)return;if(!b.dataset.arm){b.dataset.arm='1';b.textContent=UI[lang].sure;setTimeout(()=>{delete b.dataset.arm;b.textContent=UI[lang].del},3000);return}
+try{const d=await getDb();if(d)await d.collection('templates').doc(t.dbid).delete();else{const o=lsAll();delete o[t.dbid];lsSet(o)}}catch(e){return}
+T.splice(sel,1);sel=-1;document.getElementById('q').value='';delete b.dataset.arm;b.textContent=UI[lang].del;list();form();out()}
+document.getElementById('del').onclick=delCustom;
+function saveBlob(name,blob){return(async()=>{try{if(DL){await DL.save({filename:name,data:blob});return}}catch(e){if(e&&e.code==='declined')return}
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)})()}
+let CV=null;
+const CY2L={'а':'a','б':'b','в':'v','г':'g','д':'d','ё':'yo','ж':'j','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ъ':'ʼ','ь':'','ы':'i','э':'e','ю':'yu','я':'ya','ў':'oʻ','қ':'q','ғ':'gʻ','ҳ':'h','е':'e'};
+const CY2N={...CY2L,'ш':'ş','ч':'ç','ў':'ö','ғ':'ğ'};
+const isU=c=>!!c&&/\p{L}/u.test(c)&&c===c.toUpperCase()&&c!==c.toLowerCase();
+function cyr2lat(s,nw){const MP=nw?CY2N:CY2L,ch=[...s],allCaps=!/\p{Ll}/u.test(s);let out='';for(let i=0;i<ch.length;i++){const c=ch[i],lo=c.toLowerCase();let m=MP[lo];if(m===undefined){out+=c;continue}
+if(lo==='е'){const p=ch[i-1];if(!p||!/\p{L}/u.test(p)||'аеёиоуўыэюяъ'.includes(p.toLowerCase()))m='ye'}
+if(c!==lo&&m){m=(allCaps||isU(ch[i+1])||isU(ch[i-1]))?m.toUpperCase():m[0].toUpperCase()+m.slice(1)}out+=m}return out}
+const L2C={a:'а',b:'б',d:'д',e:'е',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з',c:'к',w:'в'};
+const L2P={sh:'ш',ch:'ч',ng:'нг',yo:'ё',yu:'ю',ya:'я',ye:'е'};
+function lat2cyr(s){s=new2old(s);const AP='’‘ʻʼ\'`´';return s.replace(new RegExp('([OoGg])['+AP+']|([SsCcNn][HhGg]|[Yy][OoUuAaEe])|([A-Za-z])|(['+AP+'])','g'),(m,og,pair,one,ap,off)=>{
+let r;if(og){r=og.toLowerCase()==='o'?'ў':'ғ';return og===og.toUpperCase()?r.toUpperCase():r}
+if(pair){const k=pair.toLowerCase();r=L2P[k];if(!r)return pair.split('').map(x=>lat2cyr(x)).join('');if(pair===pair.toUpperCase())return r.toUpperCase();return pair[0]===pair[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r}
+if(one){const lo=one.toLowerCase();r=L2C[lo];if(lo==='e'){const p=s[off-1];if(!p||!/[A-Za-z]/.test(p))r='э'}return one===lo?r:r.toUpperCase()}
+const p=s[off-1];return p&&'aeiouAEIOU'.includes(p)?'ъ':''})}
+function old2new(s){return s.replace(/([OoGg])[’‘ʻʼ'`´]|([Ss][Hh])|([Cc][Hh])/g,(m,og,sh,ch)=>{if(og)return og==='O'?'Ö':og==='o'?'ö':og==='G'?'Ğ':'ğ';if(sh)return sh[0]==='S'?'Ş':'ş';return ch[0]==='C'?'Ç':'ç'})}
+function new2old(s){return s.replace(/[ŞşÇçÖöĞğ]/g,(c,off)=>{const lo=c.toLowerCase(),r={'ş':'sh','ç':'ch','ö':'oʻ','ğ':'gʻ'}[lo];if(c===lo)return r;return(isU(s[off+1])||isU(s[off-1]))?r.toUpperCase():r[0].toUpperCase()+r.slice(1)})}
+const cyrTok=x=>x.replace(/\S+/g,w=>{const core=w.replace(/[.,;:!?)"»”]+$/,'');return/[0-9@\/_.]/.test(core)||!/[A-Za-z]/.test(core)?w:lat2cyr(w)});
+function ttext(t,mode){if(mode==='keep')return t;const F={lat:x=>cyr2lat(new2old(x)),new:x=>old2new(cyr2lat(x,true)),cyr:cyrTok}[mode];return t.split(/(\{\w+\})/).map((p,i)=>i%2?p:F(p)).join('')}
+function ensureN(){UI.n=UI.n||{};for(const k in UI.l)if(UI.n[k]===undefined)UI.n[k]=ttext(UI.l[k],'new');
+for(const k in FL)if(FL[k].n===undefined)FL[k].n=ttext(FL[k].l,'new');
+T.forEach(t=>{if(t.title.n===undefined)t.title.n=ttext(t.title.l,'new');if(t.b.n===undefined)t.b.n=ttext(t.b.l,'new')})}
+function trR(R,mode){if(mode==='keep')return R;if(mode==='rus')return CV&&CV.RU?CV.RU:R;const all=JSON.stringify(R.blocks);if((mode==='new'||mode==='lat')&&!/[ўқғҳЎҚҒҲ]/.test(all)&&/[ыэёЫЭЁ]/.test(all)&&!/[ўқғҳЎҚҒҲ]/.test(all))return R;return{meta:R.meta,blocks:R.blocks.map(b=>b.table?{table:{...b.table,rows:b.table.rows.map(r=>({...r,cells:r.cells.map(c=>({...c,text:ttext(c.text,mode)}))}))}}:{para:{...b.para,text:ttext(b.para.text,mode)}})}}
+function cvShow(){if(!CV)return;const R=trR(CV.R,document.getElementById('cvt').value),st=document.getElementById('cvst'),pv=document.getElementById('cvpv'),nt=R.blocks.filter(b=>b.table).length;
+st.textContent=UI[lang].cvdone.replace('{n}',R.blocks.length-nt)+(nt?' ('+UI[lang].cvtbl.replace('{t}',nt)+')':'');
+pv.textContent=R.blocks.map(b=>b.table?b.table.rows.map(r=>r.cells.map(c=>c.text).join(' | ')).join('\n'):b.para.text).join('\n').slice(0,800);pv.hidden=false;document.getElementById('cvdl').hidden=false;aiShow()}
+
+/* ===== AI huquqshunos ===== */
+const inClaude=()=>!!(window.claude&&claude.use);
+const getKey=()=>{try{return localStorage.getItem('hujjat_api_key')||''}catch(e){return''}};
+const hasAI=()=>inClaude()||!!getKey();
+async function aiJson(prompt){let ns=null;try{if(inClaude())ns=await claude.use('sample')}catch(e){}
+if(ns)return ns.json(prompt,{modelTier:'complex',cache:false});
+const k=getKey();if(!k)throw new Error('API kalit kiritilmagan.');
+const rs=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:8000,messages:[{role:'user',content:prompt}]})});
+const j=await rs.json().catch(()=>({}));if(!rs.ok)throw new Error((j.error&&j.error.message)||('Xato '+rs.status));
+const t=(j.content||[]).map(c=>c.text||'').join(''),m=t.match(/\{[\s\S]*\}/);if(!m)throw new Error('AI javobi noto‘g‘ri formatda.');return JSON.parse(m[0])}
+function mapTexts(R,fn){let k=0;return{meta:R.meta,blocks:R.blocks.map(b=>b.table?{table:{...b.table,rows:b.table.rows.map(r=>({...r,cells:r.cells.map(c=>({...c,text:fn(c.text,k++)}))}))}}:{para:{...b.para,text:fn(b.para.text,k++)}})}}
+function flatTexts(R){const a=[];mapTexts(R,t=>{a.push(t);return t});return a}
+function aiShow(){const p=document.getElementById('cvai');if(!CV){p.hidden=true;return}p.hidden=false;
+const b=document.getElementById('cvaib'),kb=document.getElementById('aikey'),k=getKey();kb.hidden=inClaude();document.getElementById('aikd').hidden=!k;b.disabled=!hasAI();
+if(!hasAI()&&!document.getElementById('cvair').childNodes.length){const n=document.createElement('div');n.className='ainote';n.textContent='AI tekshiruv uchun yuqoridagi maydonga API kalitingizni kiriting (yoki dasturni Claude ichida oching).';document.getElementById('cvair').appendChild(n)}}
+document.getElementById('aiks').onclick=()=>{const v=document.getElementById('aik').value.trim();if(!v)return;try{localStorage.setItem('hujjat_api_key',v)}catch(e){}document.getElementById('aik').value='';document.getElementById('cvair').textContent='';aiShow()};
+document.getElementById('aikd').onclick=()=>{try{localStorage.removeItem('hujjat_api_key')}catch(e){}document.getElementById('cvair').textContent='';aiShow()};
+const AIL={n:'Uzbek (Latin script, new alphabet Ö Ğ Ş Ç)',l:'Uzbek (Latin script)',c:'Uzbek (Cyrillic script)',r:'Russian'};
+async function aiReview(){const box=document.getElementById('cvair'),btn=document.getElementById('cvaib');if(!CV||!hasAI())return;
+const mode=document.getElementById('cvt').value,R=trR(CV.R,mode),items=flatTexts(R);
+let used=0;const list=[];items.forEach((t,i)=>{if(t.trim()&&used<14000){list.push({i,t});used+=t.length}});
+box.textContent='';const w=document.createElement('div');w.className='ainote';w.textContent='AI huquqshunos o‘qiyapti…';box.appendChild(w);btn.disabled=true;
+const prompt='You are a senior lawyer and professional document editor with deep knowledge of the legislation of the Republic of Uzbekistan (Labour Code, Civil Code, Tax Code, administrative and notarial practice) and of Uzbek and Russian official document style. Below is a document that was converted from a PDF/photo (OCR/extraction may have introduced errors) or machine-translated, as a JSON list of items {i,t} where i is the item index and t its text (table cells and paragraphs in reading order). Review it: 1) spelling, typos, broken words and OCR/transliteration/translation errors; 2) wrong or unnatural official wording; 3) legal and formal problems for a document of this kind in Uzbekistan (missing mandatory details, wrong terms, inconsistent parties, dates or amounts, clauses that conflict with law). Rules: never invent facts; never change names, numbers, dates, amounts, ID or bank details unless an item is clearly corrupted; propose minimal edits only; cite a law only if you are sure and say when you are unsure; you are an assistant, not a replacement for a licensed lawyer. Write "summary" and each "problem" in '+AIL[lang]+'. Keep each "fix" in the same language and script as the original item text. Return ONLY JSON: {"verdict":"ok"|"minor"|"serious","summary":"2-4 sentences","issues":[{"i":<item index>,"severity":"error"|"warning"|"tip","problem":"short explanation","fix":"full corrected text of that item, or null if the problem needs a human decision"}]} with at most 30 issues, most important first. Items: '+JSON.stringify(list);
+let r=null,err='';try{r=await aiJson(prompt)}catch(e){err=(e&&(e.code==='not_granted'?'AI’dan foydalanishga ruxsat berilmadi.':e.code==='rate_limited'?'So‘rovlar ko‘p, birozdan keyin urinib ko‘ring.':e.message))||String(e)}
+btn.disabled=false;box.textContent='';
+if(!r||!Array.isArray(r.issues)){const n=document.createElement('div');n.className='ainote';n.textContent='AI tekshiruvi bajarilmadi. '+(err||'Javob noto‘g‘ri formatda keldi, qayta urinib ko‘ring.');box.appendChild(n);return}
+const V={ok:['Hujjat to‘g‘ri ko‘rinadi','ok'],minor:['Kichik kamchiliklar bor','minor'],serious:['Jiddiy xatolar bor','serious']}[r.verdict]||['Natija','minor'];
+const head=document.createElement('div');head.className='aiv '+V[1];head.textContent=V[0];box.appendChild(head);
+const sm=document.createElement('p');sm.className='ains';sm.textContent=String(r.summary||'');box.appendChild(sm);
+const issues=r.issues.filter(x=>x&&Number.isInteger(x.i)&&x.i>=0&&x.i<items.length).slice(0,30);
+const SEV={error:'Xato',warning:'Ogohlantirish',tip:'Maslahat'};const rows=[];
+issues.forEach(x=>{const d=document.createElement('div');d.className='aiis '+(x.severity||'tip');
+const h=document.createElement('div');h.className='aih2';const c=document.createElement('span');c.className='aic';c.textContent=SEV[x.severity]||'Maslahat';const pr=document.createElement('span');pr.textContent=String(x.problem||'');h.append(c,pr);d.appendChild(h);
+const fx=typeof x.fix==='string'&&x.fix.trim()&&x.fix!==items[x.i]&&x.fix.length<=Math.max(400,items[x.i].length*3)?x.fix:null;let cb=null;
+if(fx){const o=document.createElement('div');o.className='aio';o.textContent=items[x.i];const nw=document.createElement('div');nw.className='ain';nw.textContent=fx;const lb=document.createElement('label');lb.className='aick';cb=document.createElement('input');cb.type='checkbox';lb.append(cb,document.createTextNode(' Shu tuzatishga ruxsat beraman'));d.append(o,nw,lb)}
+else{const t=document.createElement('div');t.className='aiq';t.textContent='“'+items[x.i].slice(0,160)+'” — bu yerda inson qarori kerak.';d.appendChild(t)}
+box.appendChild(d);rows.push({i:x.i,fx,cb,d})});
+const fixable=rows.filter(r=>r.fx);
+if(fixable.length){const bar=document.createElement('div');bar.className='aibar';
+const all=document.createElement('button');all.className='copy alt';all.textContent='Hammasini belgilash';all.onclick=()=>fixable.forEach(r=>r.cb.checked=true);
+const ap=document.createElement('button');ap.className='copy';ap.textContent='Belgilanganlarni tuzatish';
+ap.onclick=()=>{const pick=fixable.filter(r=>r.cb.checked);if(!pick.length){ap.textContent='Avval ruxsat belgisini qo‘ying';setTimeout(()=>ap.textContent='Belgilanganlarni tuzatish',1800);return}
+const m=new Map(pick.map(r=>[r.i,r.fx])),base=mode==='rus'&&CV.RU?'RU':'R';CV.prev={R:CV.R,RU:CV.RU};CV[base]=mapTexts(CV[base],(t,k)=>m.has(k)?m.get(k):t);
+pick.forEach(r=>r.d.remove());cvShow();const n=document.createElement('div');n.className='ainote ok';n.textContent=pick.length+' ta tuzatish qo‘llandi. Word faylga yangi matn tushadi.';const un=document.createElement('button');un.className='copy alt';un.textContent='Bekor qilish';un.onclick=()=>{CV.R=CV.prev.R;CV.RU=CV.prev.RU;cvShow();n.remove()};n.appendChild(un);box.prepend(n)};
+bar.append(all,ap);box.appendChild(bar)}
+if(!issues.length){const n=document.createElement('div');n.className='ainote';n.textContent='Alohida izoh topilmadi.';box.appendChild(n)}
+const dis=document.createElement('p');dis.className='aidis';dis.textContent='AI yordamchi huquqshunos o‘rnini bosmaydi: muhim hujjatni imzolashdan oldin malakali yurist ko‘rigidan o‘tkazing.';box.appendChild(dis)}
+document.getElementById('cvaib').onclick=aiReview;
+async function translateR(R,prog){const all=[];const add=t=>{if(/\p{L}/u.test(t))all.push(t)};
+R.blocks.forEach(b=>b.table?b.table.rows.forEach(r=>r.cells.forEach(c=>add(c.text))):add(b.para.text));
+const src=[...new Set(all)],map={};let done=0;
+const fix=(o,t)=>(o===o.toUpperCase()&&/\p{L}/u.test(o))?t.toUpperCase():t;
+const ai=hasAI()?{json:aiJson}:null;
+if(ai){for(let i=0;i<src.length;i+=20){const ch=src.slice(i,i+20);let r=null;
+for(let k=0;k<2&&!r;k++){try{const x=await ai.json('Translate each Uzbek string (Latin or Cyrillic script) into Russian, in a formal official-document style. Keep numbers, dates, codes, Latin-script company names in quotes and abbreviations unchanged. Return ONLY JSON {"t":[...]} with exactly '+ch.length+' strings in the same order. Strings: '+JSON.stringify(ch));if(x&&Array.isArray(x.t)&&x.t.length===ch.length)r=x.t}catch(e){}}
+if(!r)throw new Error('ai');ch.forEach((o,j)=>map[o]=String(r[j]));done+=ch.length;prog(done,src.length)}}
+else{let idx=0;const work=async()=>{while(idx<src.length){const o=src[idx++];const q=ttext(o,'lat');const parts=q.length<=450?[q]:(q.match(/[\s\S]{1,400}(?:\s|$)/g)||[q]);const out=[];
+for(const p of parts){if(!/\p{L}/u.test(p)){out.push(p);continue}const rs=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(p.trim())+'&langpair=uz-UZ|ru-RU');const j=await rs.json();if(!j.responseData||!j.responseData.translatedText||j.responseStatus!=200)throw new Error('mm');out.push(j.responseData.translatedText)}
+map[o]=out.join(' ');done++;prog(done,src.length)}};
+await Promise.all([work(),work(),work()])}
+const T2=t=>map[t]!==undefined?fix(t,map[t]):t;
+return{meta:R.meta,blocks:R.blocks.map(b=>b.table?{table:{...b.table,rows:b.table.rows.map(r=>({...r,cells:r.cells.map(c=>({...c,text:T2(c.text)}))}))}}:{para:{...b.para,text:T2(b.para.text)}})}}
+document.getElementById('cvt').onchange=async()=>{const m=document.getElementById('cvt').value,st=document.getElementById('cvst'),dl=document.getElementById('cvdl');
+if(m==='rus'&&CV&&!CV.RU){dl.hidden=true;st.textContent='Tarjima qilinmoqda… / Перевод…';const mine=CV;try{mine.RU=await translateR(mine.R,(a,b)=>{st.textContent='Tarjima qilinmoqda… '+a+'/'+b})}catch(e){st.textContent='Tarjima bajarilmadi (internet yoki xizmat limiti). Boshqa yozuvni tanlang yoki keyinroq urinib ko‘ring.';document.getElementById('cvt').value='new';cvShow();st.textContent+=' ';return}}
+cvShow()};
+
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
+async function loadPdfjs(){if(window.__pdfjs)return window.__pdfjs;for(const u of ['https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/']){try{const m=await import(u+'pdf.min.mjs');m.GlobalWorkerOptions.workerSrc=u+'pdf.worker.min.mjs';window.__pdfjs=m;return m}catch(e){}}throw new Error('pdfjs yuklanmadi')}
+function isUp(t){const L=t.replace(/[^\p{L}]/gu,'');return L.length>2&&L===L.toUpperCase()&&L!==L.toLowerCase()}
+function ocrBuild(texts,cw,ch){const paras=[];texts.forEach((t,pi)=>{t.split(/\n\s*\n/).map(x=>x.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean).forEach((x,i)=>{const h=x.length<70&&isUp(x);paras.push({text:x,kind:h?'center':'left',left:0,first:0,size:28,line:360,before:120,jc:h?'center':'both',bold:h,pb:pi>0&&i===0})})});
+return{blocks:paras.map(p=>({para:{...p,tabs:[]}})),meta:{pw:11906,ph:16838,l:1701,r:567,t:1134,b:1134}}}
+async function ocrCanvases(cs,ol,st){await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');const w=await Tesseract.createWorker(ol);const texts=[];
+try{for(let i=0;i<cs.length;i++){st.textContent=UI[lang].cvocr+' '+(i+1)+'/'+cs.length;const{data}=await w.recognize(cs[i]);texts.push(data.text)}}finally{await w.terminate()}
+return ocrBuild(texts)}
+function mmul(a,b){return[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]]}
+const SPRE=/^(\S ){4,}\S$/;
+function spFix(i,c,SC){if(!SPRE.test(i.s.trim()))return i;const x0=Math.max(0,Math.floor((i.x-1)*SC)),x1=Math.min(c.width,Math.ceil((i.x+i.w+1)*SC)),y0=Math.max(0,Math.floor((i.yd-i.h*0.8)*SC)),y1=Math.min(c.height,Math.ceil((i.yd+i.h*0.1)*SC));if(x1<=x0||y1<=y0)return i;
+const d=c.getContext('2d').getImageData(x0,y0,x1-x0,y1-y0).data,W=x1-x0,H=y1-y0,runs=[];let st=-1;
+for(let x=0;x<=W;x++){let ink=false;if(x<W)for(let y=0;y<H;y++){const k=(y*W+x)*4;if(d[k+3]>40&&d[k]<150){ink=true;break}}if(ink&&st<0)st=x;if(!ink&&st>=0){runs.push([st,x-1]);st=-1}}
+const L=[...i.s.replace(/ /g,'')];if(runs.length!==L.length)return i;
+const g=[];for(let k=1;k<runs.length;k++)g.push(runs[k][0]-runs[k-1][1]);const sg=g.slice().sort((p,q)=>p-q),med=sg[sg.length>>1];let t=L[0];for(let k=1;k<L.length;k++){t+=(g[k-1]>med*1.6+1?' ':'')+L[k]}
+return{...i,s:t}}
+function pgItems(items,vp){const out=[];for(const i of items){if(i.str===undefined||i.str.trim()==='')continue;const t=mmul(vp.transform,i.transform);out.push({s:i.str,x:t[4],yd:t[5],w:Math.abs((i.width||0)*vp.scale),h:Math.hypot(t[2],t[3])||10})}return out}
+function groupLines(it){it=it.slice().sort((a,b)=>a.yd-b.yd||a.x-b.x);const lines=[];
+for(const i of it){const l=lines[lines.length-1];if(l&&Math.abs(l.y-i.yd)<=Math.max(l.h,i.h)*0.45){l.it.push(i);l.h=Math.max(l.h,i.h)}else lines.push({y:i.yd,h:i.h,it:[i]})}
+return lines.map(l=>{l.it.sort((a,b)=>a.x-b.x);let t='',px=null;const tabs=[];
+let WG=1e9;{const q=l.it;if(q.length>=5&&q.filter(i=>i.s.trim().length===1).length>=q.length*0.8){const g=[];for(let k=1;k<q.length;k++)g.push(q[k].x-(q[k-1].x+q[k-1].w));const sg=g.slice().sort((a,b)=>a-b),med=sg[sg.length>>1];WG=Math.max(med*1.6,med+l.h*0.12)}}
+for(const i of l.it){if(px!==null){const gap=i.x-px;if(WG<1e9){if(gap>WG)t+=' '}else if(gap>i.h*3.2){t+='\t';tabs.push(i.x)}else if(gap>i.h*0.12&&!/\s$/.test(t)&&!/^\s/.test(i.s))t+=' '}t+=i.s;px=i.x+i.w}
+return{t:t.replace(/\s+$/,''),x0:l.it[0].x,x1:px,y:l.y,h:l.h,tabs}}).filter(l=>l.t.trim()!=='')}
+function gridClusters(vals,tol){vals=vals.slice().sort((a,b)=>a-b);const out=[];for(const v of vals){const l=out[out.length-1];if(l&&v-l.max<=tol){l.max=v;l.sum+=v;l.n++}else out.push({max:v,sum:v,n:1})}return out.map(o=>o.sum/o.n)}
+function detectTables(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;
+const dk=(x,y)=>{const i=(y*w+x)*4;return d[i]<190&&d[i+3]>40};const MIN=Math.max(24,Math.round(w*0.018));const H=[],V=[];
+for(let y=0;y<h;y++){let r=0;for(let x=0;x<=w;x++){if(x<w&&dk(x,y))r++;else{if(r>=MIN)H.push({a:y,b:y,s0:x-r,s1:x-1});r=0}}}
+for(let x=0;x<w;x++){let r=0;for(let y=0;y<=h;y++){if(y<h&&dk(x,y))r++;else{if(r>=MIN)V.push({a:x,b:x,s0:y-r,s1:y-1});r=0}}}
+const merge=S=>{S.sort((p,q)=>p.a-q.a);const out=[];for(const s of S){let g=null;for(let k=out.length-1;k>=0&&s.a-out[k].b<=1;k--){if(Math.abs(s.s0-out[k].s0)<=3&&Math.abs(s.s1-out[k].s1)<=3){g=out[k];break}}if(g){g.b=s.a}else out.push({a:s.a,b:s.a,s0:s.s0,s1:s.s1})}return out.map(g=>({p:(g.a+g.b)/2,s0:g.s0,s1:g.s1}))};
+const hs=merge(H),vs=merge(V);if(hs.length<2||vs.length<2||hs.length>400||vs.length>400)return[];
+const par=[...hs,...vs].map((_,i)=>i);const f=i=>{while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i};
+hs.forEach((a,i)=>vs.forEach((b,j)=>{if(b.p>=a.s0-4&&b.p<=a.s1+4&&a.p>=b.s0-4&&a.p<=b.s1+4)par[f(i)]=f(hs.length+j)}));
+const comps={};[...hs.map((s,i)=>({s,i,k:'h'})),...vs.map((s,j)=>({s,i:hs.length+j,k:'v'}))].forEach(o=>{(comps[f(o.i)]=comps[f(o.i)]||{h:[],v:[]})[o.k].push(o.s)});
+const res=[];
+for(const k in comps){const{h:Hs,v:Vs}=comps[k];if(Hs.length<2||Vs.length<2)continue;
+const xs=gridClusters(Vs.map(v=>v.p),4),ys=gridClusters(Hs.map(v=>v.p),4);if(xs.length<2||ys.length<2)continue;
+const rows=[];
+for(let q=0;q<ys.length-1;q++){const ya=ys[q],yb=ys[q+1];if(yb-ya<8)continue;
+let seps=xs.filter(x=>Vs.some(v=>Math.abs(v.p-x)<=5&&Math.min(v.s1,yb)-Math.max(v.s0,ya)>=0.6*(yb-ya)));
+if(!seps.includes(xs[0]))seps.unshift(xs[0]);if(!seps.includes(xs[xs.length-1]))seps.push(xs[xs.length-1]);rows.push({ya,yb,seps})}
+if(!rows.length)continue;
+const gridXs=gridClusters(rows.flatMap(r=>r.seps),4);if(rows.length*(gridXs.length-1)<2)continue;
+const idx=x=>{let b=0;gridXs.forEach((g,i)=>{if(Math.abs(g-x)<Math.abs(gridXs[b]-x))b=i});return b};
+rows.forEach(r=>{r.cells=[];for(let t=0;t<r.seps.length-1;t++){const l=r.seps[t],rr=r.seps[t+1];r.cells.push({l,r:rr,span:Math.max(1,idx(rr)-idx(l))})}});
+res.push({px0:xs[0],px1:xs[xs.length-1],py0:ys[0],py1:ys[ys.length-1],rows,gridXs})}
+return res}
+function finishTable(t,SC){const rows=t.rows.map((r,ri)=>({h:Math.round((r.yb-r.ya)*10),cells:r.cells.map((c,ci)=>{const ls=groupLines(t.cellItems[ri][ci]);const text=ls.map(l=>l.t.replace(/\t/g,' ')).join(' ');let jc='left',size=18;
+if(ls.length){const x0=Math.min(...ls.map(l=>l.x0)),x1=Math.max(...ls.map(l=>l.x1)),cl=c.l/SC,cr=c.r/SC,cw=cr-cl,gl=x0-cl,gr=cr-x1;size=Math.max(12,Math.min(60,Math.round(Math.max(...ls.map(l=>l.h))*2)));if(gl>0.12*cw&&Math.abs(gl-gr)<0.12*cw)jc='center';else if(gl>0.15*cw&&gr<gl*0.6)jc='right'}
+return{w:Math.round((c.r-c.l)*10),span:c.span,text,jc,size}})}));
+const grid=t.gridXs.slice(1).map((g,i)=>Math.round((g-t.gridXs[i])*10));
+return{table:true,rows,grid,x0:t.px0/SC,x1:t.px1/SC,y0:t.py0/SC,y1:t.py1/SC}}
+function assignTables(its,tables,SC){const rest=[];tables.forEach(t=>{t.cellItems=t.rows.map(r=>r.cells.map(()=>[]))});
+for(const i of its){const cx=(i.x+i.w/2)*SC,cy=(i.yd-i.h*0.3)*SC;let placed=false;
+for(const t of tables){if(cx<t.px0-3||cx>t.px1+3||cy<t.py0-3||cy>t.py1+3)continue;const ri=t.rows.findIndex(r=>cy>=r.ya-2&&cy<r.yb+2);if(ri<0)continue;const ci=t.rows[ri].cells.findIndex(c=>cx>=c.l-2&&cx<c.r+2);if(ci<0)continue;t.cellItems[ri][ci].push(i);placed=true;break}
+if(!placed)rest.push(i)}
+return{tables:tables.map(t=>finishTable(t,SC)),rest}}
+function buildBlocks(segs,pw,ph){const lines=segs.flatMap(s=>s.lines||[]),tbs=segs.filter(s=>s.table);if(!lines.length&&!tbs.length)return null;
+const body=lines.filter(l=>l.t.length>30),base=body.length?body:lines;
+let L=base.length?Math.min(...base.map(l=>l.x0)):1e9,R=lines.length?Math.max(...lines.map(l=>l.x1)):0;tbs.forEach(t=>{L=Math.min(L,t.x0);R=Math.max(R,t.x1)});
+const W=Math.max(R-L,1),blocks=[];let afterTable=false;
+const flushP=(cur,np)=>{const ls=cur.lines,size=Math.max(...ls.map(x=>x.h));const lh=ls.length>1?(ls[ls.length-1].y-ls[0].y)/(ls.length-1):size*1.2;
+const first=ls[0].x0-L,rest=ls.length>1?ls[1].x0-L:first;let before=cur.prevY!=null?Math.max(0,Math.min(ls[0].y-cur.prevY-lh,70))*20:0;if(afterTable&&cur.fresh)before=Math.max(before,120);
+const t=ls.map(x=>x.t).join(' ');const justify=cur.kind==='left'&&ls.length>1&&ls.slice(0,-1).every(x=>x.x1>=R-0.02*W);
+blocks.push({para:{text:t,kind:cur.kind,left:cur.kind==='left'?Math.max(0,Math.round(rest*20)):0,first:cur.kind==='left'&&ls.length>1?Math.round((first-rest)*20):0,tabs:ls.length===1?ls[0].tabs.map(x=>Math.round((x-L)*20)):[],
+size:Math.max(16,Math.min(60,Math.round(size*2))),line:Math.max(240,Math.round(lh*20)),before:Math.round(before),jc:cur.kind==='center'?'center':cur.kind==='right'?'right':justify?'both':'left',bold:cur.kind==='center'&&isUp(t),pb:np&&cur.fresh}});afterTable=false};
+segs.forEach(sg=>{
+ if(sg.table){if(sg.np)blocks.push({para:{text:'',kind:'left',left:0,first:0,tabs:[],size:2,line:20,before:0,jc:'left',bold:false,pb:true}});blocks.push({table:sg});afterTable=true;return}
+ let cur=null,prev=null,fresh=true;const np=sg.np;
+ sg.lines.forEach(l=>{const mid=(l.x0+l.x1)/2,center=(l.x0-L)>0.08*W&&(Math.abs(mid-pw/2)<0.02*pw||Math.abs(mid-(L+R)/2)<0.02*pw);
+  const right=!center&&l.x1>R-0.03*W&&(l.x0-L)>0.4*W;const kind=center?'center':right?'right':'left';const dy=prev?l.y-prev.y:0;
+  const numbered=/^(\d+(\.\d+)*[.)]|[-–•])\s/.test(l.t);const lastL=cur&&cur.lines[cur.lines.length-1];
+  const cont=cur&&kind==='left'&&cur.kind==='left'&&dy<=prev.h*1.75&&prev.x1>=R-0.08*W&&!numbered&&!(l.x0-lastL.x0>l.h*0.8);
+  if(cont)cur.lines.push(l);else{const pv=prev;if(cur){flushP(cur,np);fresh=false}cur={kind,lines:[l],prevY:pv?pv.y:null,fresh}}
+  prev=l});
+ if(cur)flushP(cur,np)});
+blocks.forEach(b=>{if(b.para&&(b.para.kind==='center'||b.para.kind==='right'))b.para.left=0});
+const c=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v)));const fs=segs[0];const topY=fs.table?fs.y0:Math.min(...fs.lines.map(l=>l.y-l.h));
+return{blocks,meta:{pw:Math.round(pw*20),ph:Math.round(ph*20),l:c(L*20,300,2835),r:c((pw-R)*20,300,2835),t:c(topY*20,567,1700),b:c((ph-Math.max(...segs.map(g=>g.table?g.y1:Math.max(...g.lines.map(l=>l.y+l.h*0.3)))))*20,300,700)}}}
+async function convertPdf(f,st,ol){const pdfjs=await loadPdfjs();const pdf=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise;const segs=[],SC=2;let pw=0,ph=0,any=false;
+for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n),vp=pg.getViewport({scale:1});if(n===1){pw=vp.width;ph=vp.height}
+ let its=pgItems((await pg.getTextContent()).items,vp);if(!its.length)continue;any=true;
+ let tables=[];if(n<=30){try{const vs=pg.getViewport({scale:SC}),c=document.createElement('canvas');c.width=Math.ceil(vs.width);c.height=Math.ceil(vs.height);await pg.render({canvasContext:c.getContext('2d'),viewport:vs}).promise;tables=detectTables(c);its=its.map(i=>spFix(i,c,SC))}catch(e){console.warn(e)}}
+ const T=tables.length?assignTables(its,tables,SC):{tables:[],rest:its};const rest=groupLines(T.rest);let first=true;
+ const push=o=>{o.np=first&&n>1;first=false;segs.push(o)};
+ T.tables.sort((a,b)=>a.y0-b.y0).forEach(tb=>{const before=rest.filter(l=>!l.used&&l.y<tb.y0);before.forEach(l=>l.used=true);if(before.length)push({lines:before});push(tb)});
+ const after=rest.filter(l=>!l.used);if(after.length)push({lines:after})}
+if(any)return buildBlocks(segs,pw,ph);
+const cs=[];for(let n=1;n<=Math.min(pdf.numPages,10);n++){const pg=await pdf.getPage(n),vp=pg.getViewport({scale:2}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;cs.push(c)}
+return ocrCanvases(cs,ol,st)}
+function convDocx(R){const{blocks,meta:M}=R;const FN=`<w:rFonts w:ascii='Times New Roman' w:hAnsi='Times New Roman' w:eastAsia='Times New Roman' w:cs='Times New Roman'/>`;
+const run=(t,sz,b)=>{const rp=`<w:rPr>${FN}${b?'<w:b/>':''}<w:sz w:val='${sz}'/><w:szCs w:val='${sz}'/></w:rPr>`;return t.split('\t').map((x,i)=>(i?`<w:r>${rp}<w:tab/></w:r>`:'')+(x?`<w:r>${rp}<w:t xml:space='preserve'>${E(x)}</w:t></w:r>`:'')).join('')};
+const para=p=>{const ind=p.first<0?`w:left='${p.left}' w:hanging='${-p.first}'`:`w:left='${p.left}' w:firstLine='${p.first}'`;
+return `<w:p><w:pPr>${p.pb?'<w:pageBreakBefore/>':''}${p.tabs&&p.tabs.length?'<w:tabs>'+p.tabs.map(t=>`<w:tab w:val='left' w:pos='${t}'/>`).join('')+'</w:tabs>':''}<w:spacing w:before='${p.before}' w:after='0' w:line='${p.line}' w:lineRule='atLeast'/><w:ind ${ind}/><w:jc w:val='${p.jc}'/></w:pPr>${run(p.text,p.size,p.bold)}</w:p>`};
+const tbl=t=>{const sum=t.grid.reduce((a,b)=>a+b,0);return `<w:tbl><w:tblPr><w:tblW w:w='${sum}' w:type='dxa'/><w:tblInd w:w='0' w:type='dxa'/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val='single' w:sz='4' w:space='0' w:color='000000'/>`).join('')}</w:tblBorders><w:tblLayout w:type='fixed'/><w:tblCellMar><w:left w:w='40' w:type='dxa'/><w:right w:w='40' w:type='dxa'/></w:tblCellMar></w:tblPr><w:tblGrid>${t.grid.map(g=>`<w:gridCol w:w='${g}'/>`).join('')}</w:tblGrid>${t.rows.map(r=>`<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val='${r.h}' w:hRule='atLeast'/></w:trPr>${r.cells.map(c=>`<w:tc><w:tcPr><w:tcW w:w='${c.w}' w:type='dxa'/>${c.span>1?`<w:gridSpan w:val='${c.span}'/>`:''}<w:vAlign w:val='center'/></w:tcPr><w:p><w:pPr><w:spacing w:before='0' w:after='0' w:line='${Math.round(c.size*10.8)}' w:lineRule='exact'/><w:jc w:val='${c.jc}'/></w:pPr>${run(c.text,c.size,false)}</w:p></w:tc>`).join('')}</w:tr>`).join('')}</w:tbl><w:p><w:pPr><w:spacing w:before='0' w:after='0' w:line='20' w:lineRule='exact'/></w:pPr></w:p>`};
+const ps=blocks.map(b=>b.table?tbl(b.table):para(b.para)).join('');
+const X=`<?xml version='1.0' encoding='UTF-8' standalone='yes'?>`;
+return zip([['[Content_Types].xml',X+`<Types xmlns='http://schemas.openxmlformats.org/package/2006/content-types'><Default Extension='rels' ContentType='application/vnd.openxmlformats-package.relationships+xml'/><Default Extension='xml' ContentType='application/xml'/><Override PartName='/word/document.xml' ContentType='application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml'/></Types>`],['_rels/.rels',X+`<Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' Target='word/document.xml'/></Relationships>`],['word/document.xml',X+`<w:document xmlns:w='http://schemas.openxmlformats.org/wordprocessingml/2006/main'><w:body>${ps}<w:sectPr><w:pgSz w:w='${M.pw}' w:h='${M.ph}'${M.pw>M.ph?" w:orient='landscape'":''}/><w:pgMar w:top='${M.t}' w:right='${M.r}' w:bottom='${M.b}' w:left='${M.l}' w:header='709' w:footer='709' w:gutter='0'/></w:sectPr></w:body></w:document>`]])}
+document.getElementById('cvf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+const st=document.getElementById('cvst'),dl=document.getElementById('cvdl'),pv=document.getElementById('cvpv');dl.hidden=true;pv.hidden=true;CV=null;document.getElementById('cvai').hidden=true;document.getElementById('cvair').textContent='';st.textContent=UI[lang].cvw;
+try{let R;const ol=document.getElementById('cvl').value;
+if(f.type==='application/pdf'||/\.pdf$/i.test(f.name))R=await convertPdf(f,st,ol);
+else{const bmp=await createImageBitmap(f),c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;c.getContext('2d').drawImage(bmp,0,0);R=await ocrCanvases([c],ol,st)}
+if(!R||!R.blocks.length)throw new Error('bo’sh');CV={R,name:f.name.replace(/\.[^.]*$/,'')};cvShow()}
+catch(err){console.error(err);st.textContent=UI[lang].cverr}};
+document.getElementById('cvdl').onclick=()=>{if(CV)saveBlob((CV.name.replace(/[’‘ʻʼ'`]/g,'').replace(/[^\p{L}\p{N}]+/gu,'-')||'hujjat')+'.docx',convDocx(trR(CV.R,document.getElementById('cvt').value)))};
+async function pdfImgs(f){if(!window.pdfjsLib){await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,res=[];
+for(let i=1;i<=Math.min(pdf.numPages,3);i++){const pg=await pdf.getPage(i),vp=pg.getViewport({scale:1.6}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;res.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.85)))}return res}
+async function fromFile(f){const st=$('upst');st.textContent=UI[lang].w;
+try{const sample=await claude.use('sample');const imgs=f.type==='application/pdf'?await pdfImgs(f):[f];
+const shape=JSON.stringify({title:'short document name',fields:[{key:'f1',label:'short field label in the document language'}],body:'template text'});
+const prompt='The attached image(s) show a document. Turn it into a reusable fill-in template. Keep the original language, script (Latin or Cyrillic) and wording. Replace every person-specific detail (names, organizations, positions, dates, numbers, addresses, amounts, passport data) with placeholders {f1}, {f2}, and so on, and never copy personal data into the output. Layout rules: blocks are separated by a blank line; a heading in CAPITAL letters is its own block; the to-whom / from-whom lines form one block before the heading; each numbered clause is its own line; signature lines end with __________. Return ONLY JSON of this shape, with line breaks as newline characters inside body: '+shape;
+const r=await sample.json(prompt,{images:imgs});
+const rec={title:String(r.title||'Shablon').slice(0,120),body:String(r.body||''),fields:(r.fields||[]).map(x=>({key:String(x.key).replace(/\W/g,''),label:String(x.label||x.key).slice(0,80)}))};const did=Date.now().toString(36)+Math.random().toString(36).slice(2,6);addCustom(rec,did);sel=T.length-1;$('q').value=rec.title;list();form();out();st.textContent=UI[lang].hint;saveCustom(rec,did);
+}
+catch(e){st.textContent=UI[lang].e}}
+document.getElementById('upf').onchange=e=>{const f=e.target.files[0];if(f)fromFile(f);e.target.value=''};
+(async()=>{await Promise.resolve();let ok=false;try{if(window.claude&&claude.use){const s=await claude.use('sample');const l=s&&await s.limits();ok=!!(l&&l.images)}}catch(e){}
+document.getElementById('up').hidden=!ok;})();
+let lang="n",sel=-1,V={};
+loadCustom();
+const $=id=>document.getElementById(id);
+const norm=s=>new2old(s).toLowerCase().replace(/[’‘ʻʼ'`]/g,"");
+function tabs(){$("tabs").innerHTML="";for(const k in TABS){const b=document.createElement("button");b.className="tab"+(k===lang?" on":"");b.textContent=TABS[k];b.onclick=()=>{lang=k;all()};$("tabs").append(b)}}
+function list(){const q=norm($("q").value).split(/\s+/).filter(Boolean);const box=$("list");box.innerHTML="";if(!q.length)return;
+ const hits=T.map((t,i)=>[t,i]).filter(([t])=>q.every(w=>norm(t.k+" "+t.title.l+" "+t.title.c+" "+t.title.r).includes(w)));
+ if(!hits.length){const p=document.createElement("div");p.className="empty";p.textContent=UI[lang].no;box.append(p);return}
+ hits.forEach(([t,i])=>{const b=document.createElement("button");b.className="item"+(i===sel?" on":"");b.textContent=t.title[lang];b.onclick=()=>{sel=i;form();list();out()};box.append(b)})}
+function form(){const f=$("form");f.innerHTML="";if(sel<0)return;T[sel].f.forEach(k=>{const d=document.createElement("div");const l=document.createElement("label");l.textContent=FL[k][lang];const i=document.createElement("input");i.value=V[k]||"";i.oninput=()=>{V[k]=i.value;out()};d.append(l,i);f.append(d)})}
+let DL=null;
+const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fill=s=>s.replace(/\{(\w+)\}/g,(m,k)=>V[k]||'________');
+function items(){const raw=T[sel].b[lang].split('\n\n');const ti=raw.findIndex(r=>{const s=r.replace(/\{\w+\}/g,'').replace(/[\d№\s_.:-]/g,'');return s&&s===s.toUpperCase()&&/\p{L}/u.test(s)&&r.length<60});const a=[];
+raw.forEach((r,i)=>{const L=fill(r).split('\n');const add=k=>L.forEach(x=>a.push({t:x,k}));
+if(i===ti)L.forEach((x,j)=>a.push({t:x,k:j?'c':'title'}));
+else if(r==='{org}')add('orgc');
+else if(ti>=0&&i<ti)add('addr');
+else if(/^(\{\w+\}\s*)+$/.test(r))add('plain');
+else if(r.includes('____'))add('sign');
+else if(L.length===1&&!/[.:]$/.test(r.trim())&&!/\{/.test(r))add('subj');
+else add('body')});return a}
+function fit(){if(sel<0)return;const cs=getComputedStyle($('wrap')),w=Math.max($('wrap').clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),280),p=$('paper');p.style.width=w+'px';p.style.fontSize=w*.02352+'px';p.style.padding=`${w*.0952}px ${w*.0476}px ${w*.0952}px ${w*.1429}px`;p.style.minHeight=w*297/210+'px'}
+function out(){const hide=sel<0;$('wrap').hidden=hide;$('bar').hidden=hide;$('dl').hidden=hide;$('del').hidden=hide||!T[sel].dbid;if(hide)return;const it=items();$('out').value=it.map(x=>x.t).join('\n');const p=$('paper');p.innerHTML='';it.forEach(x=>{const d=document.createElement('div');d.className=x.k;d.textContent=x.t;p.append(d)});fit()}
+function crc32(b){let t=crc32.t;if(!t){t=crc32.t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}let r=-1;for(let i=0;i<b.length;i++)r=t[(r^b[i])&255]^(r>>>8);return(r^-1)>>>0}
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const u16=n=>[n&255,(n>>8)&255],u32=n=>[n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];
+for(const [name,txt] of files){const nb=enc.encode(name),d=enc.encode(txt),c=crc32(d);const lh=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0)]);parts.push(lh,nb,d);
+cd.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);off+=lh.length+nb.length+d.length}
+const cl=cd.reduce((s,b)=>s+b.length,0);const eo=new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cl),...u32(off),0,0]);return new Blob([...parts,...cd,eo],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+function docx(){const it=items();const O={title:['center',1,0,0],c:['center',0,0,0],orgc:['center',1,0,0],addr:['left',0,0,4820],plain:['left',0,0,0],sign:['left',0,0,0],subj:['center',1,0,0],body:['both',0,709,0]};
+const sb=(x,pv)=>x.k==='sign'&&pv&&pv.k!=='sign'?360:pv&&pv.k==='addr'&&x.k!=='addr'?360:x.k==='title'?240:x.k==='subj'?120:0;
+const ps=it.map((x,i)=>{const o=O[x.k];return `<w:p><w:pPr><w:spacing w:before='${sb(x,it[i-1])}' w:after='0' w:line='360' w:lineRule='auto'/><w:ind w:left='${o[3]}' w:firstLine='${o[2]}'/><w:jc w:val='${o[0]}'/></w:pPr><w:r><w:rPr><w:rFonts w:ascii='Times New Roman' w:hAnsi='Times New Roman' w:eastAsia='Times New Roman' w:cs='Times New Roman'/>${o[1]?'<w:b/>':''}<w:sz w:val='28'/><w:szCs w:val='28'/></w:rPr><w:t xml:space='preserve'>${E(x.t)}</w:t></w:r></w:p>`}).join('');
+const X=`<?xml version='1.0' encoding='UTF-8' standalone='yes'?>`;
+return zip([['[Content_Types].xml',X+`<Types xmlns='http://schemas.openxmlformats.org/package/2006/content-types'><Default Extension='rels' ContentType='application/vnd.openxmlformats-package.relationships+xml'/><Default Extension='xml' ContentType='application/xml'/><Override PartName='/word/document.xml' ContentType='application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml'/></Types>`],['_rels/.rels',X+`<Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' Target='word/document.xml'/></Relationships>`],['word/document.xml',X+`<w:document xmlns:w='http://schemas.openxmlformats.org/wordprocessingml/2006/main'><w:body>${ps}<w:sectPr><w:pgSz w:w='11906' w:h='16838'/><w:pgMar w:top='1134' w:right='567' w:bottom='1134' w:left='1701' w:header='709' w:footer='709' w:gutter='0'/></w:sectPr></w:body></w:document>`]])}
+if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d;out()}).catch(()=>{});
+$('dl').onclick=async()=>{const name=T[sel].title[lang].replace(/[’‘ʻʼ'`]/g,'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')+'.docx',blob=docx();
+try{if(DL){await DL.save({filename:name,data:blob});return}}catch(e){if(e&&e.code==='declined')return}
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+window.addEventListener('resize',fit);
+function all(){const u=UI[lang];document.documentElement.lang=lang==="r"?"ru":"uz";$("ttl").textContent=u.t;$("q").placeholder=u.ph;$("cp").textContent=u.cp;$("dl").textContent=u.dl;$("del").textContent=u.del;$("uplb").textContent=u.up;$("upst").textContent=AI?u.hint:u.noai;$("cvlb").textContent=u.cvb;$("cvnote").textContent=u.cvn;$("cvdl").textContent=u.dl;tabs();list();form();out()}
+$("q").oninput=list;
+$("cp").onclick=()=>{const o=$("out");o.hidden=false;o.select();try{document.execCommand("copy")}catch(e){}o.hidden=true;$("cp").textContent=UI[lang].ok;setTimeout(()=>$("cp").textContent=UI[lang].cp,1500)};
+ensureN();all();
+</script>
+</body>
+</html>
